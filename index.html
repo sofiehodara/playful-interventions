@@ -37,7 +37,7 @@
 
   :root {
     --ink: #000; --paper: #fff; --quiet: #6b6b6b; --pop-l: .64;
-    --measure: 42rem;
+    --measure: 52rem;
     --ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: light;
     box-sizing: border-box;
@@ -55,16 +55,16 @@
     margin: 0; background: var(--paper); color: var(--ink);
     font-family: var(--ui); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
 
-  header { max-width: var(--measure); margin-bottom: 3.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink); }
+  header { max-width: var(--measure); margin: 0 0 3.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink); text-align: left; }
   h1 {
     font-family: "Newsreader", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 200;
     font-size: clamp(2.75rem, 1.6rem + 4.5vw, 5rem); line-height: 1; letter-spacing: -.01em;
     margin: 0 0 1rem;
   }
   .course { margin: 0 0 1.25rem; font-size: .875rem; color: var(--ink); }
-  .intro { margin: 0 0 1rem; }
+  .intro { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
   button {
     font: inherit; font-size: .875rem; cursor: pointer; padding: .3rem .8rem; border-radius: 999px;
     border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
@@ -208,6 +208,13 @@
   @media (prefers-reduced-motion: reduce) {
     .on .w, .on .sig .l { animation: none !important; }
   }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 1.5rem 1.1rem 4rem; }
+    h1 { font-size: clamp(2.75rem, 14vw, 4.25rem); }
+    .intro { font-size: 1.05rem; }
+    .def { max-width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -276,12 +283,7 @@ const DB = {
 const FINAL = {
   "Derek Immerman": "https://sofiehodara.github.io/derek-final/",
   "Thomas Malvar": "https://sofiehodara.github.io/thomas-final/",
-  "Harini Mandalapu": [
-    ["Tidepool", "https://sofiehodara.github.io/harini-final-tidepool/"],
-    ["Table Trivia", "https://sofiehodara.github.io/harini-final-table-trivia/"],
-    ["Seesaw", "https://sofiehodara.github.io/harini-final-seesaw/"],
-    ["Roommate Mad Libs", "https://sofiehodara.github.io/harini-final-mad-libs/"]
-  ]
+  "Harini Mandalapu": "harini.html"
 };
 const LETTERS = new Set(["spark", "swept", "frustrating", "exploration", "rewarding", "positive"]);
 // second signature words, for students who have more than one
@@ -411,8 +413,8 @@ entries.forEach(e => {
   why.textContent = txt;
 
   a.append(who, p);
-  if (links.childElementCount) a.append(links);
   a.append(why);
+  if (links.childElementCount) a.append(links);
   list.append(a);
 
   if (re) {
@@ -447,7 +449,10 @@ entries.forEach(e => {
     });
   }
 
-  if (touch) io.observe(a);
+  if (touch) {
+    io.observe(a);
+    if (type === "blur") a.addEventListener("click", () => activate(a, false));
+  }
   else {
     a.addEventListener("pointerenter", () => activate(a, true));
     a.addEventListener("pointerleave", () => activate(a, false));

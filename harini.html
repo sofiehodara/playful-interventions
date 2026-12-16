@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Harini Mandalapu - Final Intervention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #fff;
+      --quiet: #676767;
+      --ui: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 6rem;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 3rem;
+    }
+    h1 {
+      margin: 0 0 .35rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: clamp(3rem, 8vw, 5.25rem);
+      line-height: 1;
+    }
+    .byline { margin: 0; color: var(--quiet); }
+    h2 {
+      margin: 0 0 .75rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .sites { margin: 0 0 3.5rem; }
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .site {
+      min-height: 14rem;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+      border: 1px solid var(--ink);
+      background: #d0d0d0;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .site:hover { background: #bcbcbc; transform: translateY(-2px); }
+    .site:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .site strong { font-size: 1.25rem; }
+    .process a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
+      .site-grid { grid-template-columns: 1fr; }
+      .site { min-height: 11rem; }
+      .proposal p { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; Back to all definitions</a>
+    <header>
+      <h1>Harini Mandalapu</h1>
+      <p class="byline">Final Intervention</p>
+    </header>
+
+    <section class="proposal" aria-labelledby="proposal-title">
+      <h2 id="proposal-title">Project Proposal</h2>
+      <p>Harini’s intervention creates playful encounters in everyday places: spaces for waiting, studying, shopping, living, and gathering. Across four site-specific experiences, ordinary routines become invitations to notice, experiment, and interact.</p>
+    </section>
+
+    <section class="sites" aria-labelledby="sites-title">
+      <h2 id="sites-title">Four Sites</h2>
+      <div class="site-grid">
+        <a class="site" href="https://sofiehodara.github.io/harini-final-tidepool/" target="_blank" rel="noopener" aria-label="Snell (opens in a new tab)">
+          <strong>Snell</strong>
+        </a>
+        <a class="site" href="https://sofiehodara.github.io/harini-final-table-trivia/" target="_blank" rel="noopener" aria-label="Centennial (opens in a new tab)">
+          <strong>Centennial</strong>
+        </a>
+        <a class="site" href="https://sofiehodara.github.io/harini-final-seesaw/" target="_blank" rel="noopener" aria-label="Whole Foods (opens in a new tab)">
+          <strong>Whole Foods</strong>
+        </a>
+        <a class="site" href="https://sofiehodara.github.io/harini-final-mad-libs/" target="_blank" rel="noopener" aria-label="Apartment (opens in a new tab)">
+          <strong>Apartment</strong>
+        </a>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <p><a href="https://drive.google.com/file/d/1l56bFFwjrKyyDgLhOa4rqb-FJh1XPxe0/view" target="_blank" rel="noopener">View Harini’s process</a></p>
+    </section>
+  </main>
+</body>
+</html>
