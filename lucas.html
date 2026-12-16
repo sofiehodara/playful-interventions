@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Play Room (Pinned), a travel-map intervention by Lucas Balfanz.">
+  <title>Lucas Balfanz - Final Intervention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #fff;
+      --quiet: #676767;
+      --ui: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 6rem;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 3rem;
+    }
+    h1 {
+      margin: 0 0 .35rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: clamp(3rem, 8vw, 5.25rem);
+      line-height: 1;
+    }
+    .byline { margin: 0; color: var(--quiet); }
+    h2 { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; }
+    .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .video { margin: 0 0 3.5rem; }
+    .video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #111;
+    }
+    .tags { margin: 0 0 3.5rem; }
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid #b9b9b9;
+    }
+    .tag dt { color: var(--quiet); }
+    .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .links a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+    .links p { margin: 0 0 .75rem; }
+    .links p:last-child { margin-bottom: 0; }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
+      .proposal p { font-size: 1.05rem; }
+      .tag-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; Back to all definitions</a>
+    <header>
+      <h1>Lucas Balfanz</h1>
+      <p class="byline">Final Intervention</p>
+    </header>
+
+    <section class="proposal" aria-labelledby="proposal-title">
+      <h2 id="proposal-title">Project Proposal: Play Room (Pinned)</h2>
+      <p>Play Room uses shape, color, and motion to invite travelers to play as they pin cities and add details to them. Through visibility, curiosity, challenge, and collectibles, familiar travel planning becomes playful exploration. The changing pins make engagement visible and aim to leave players feeling calm and joyful.</p>
+    </section>
+
+    <section class="video" aria-labelledby="video-title">
+      <h2 id="video-title">Video</h2>
+      <video controls playsinline preload="metadata">
+        <source src="assets/lucas-final.mp4" type="video/mp4">
+        Your browser does not support embedded video. You can visit the pinned site below.
+      </video>
+    </section>
+
+    <section class="tags" aria-labelledby="tags-title">
+      <h2 id="tags-title">Project Details</h2>
+      <dl class="tag-grid">
+        <div class="tag">
+          <dt>Type of Play</dt>
+          <dd>Playful UX</dd>
+        </div>
+        <div class="tag">
+          <dt>Domain</dt>
+          <dd>Entertainment</dd>
+        </div>
+        <div class="tag">
+          <dt>Group</dt>
+          <dd>Individual</dd>
+        </div>
+        <div class="tag">
+          <dt>Medium</dt>
+          <dd>Digital</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="links" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      <p><a href="https://drive.google.com/file/d/1UpcBekHnF0kPEz7n5Kf_p-fpF94fyW81/view?usp=drive_link" target="_blank" rel="noopener">Process</a></p>
+      <p><a href="https://pinnedthat.com/sign-up" target="_blank" rel="noopener">Pinned That</a></p>
+    </section>
+  </main>
+</body>
+</html>
