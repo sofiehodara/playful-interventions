@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Playful Interventions</title>
+<meta name="description" content="Ten definitions of play at Northeastern University by students in ARTG 3400 Playful Interventions, Fall 2026, each set in its own typeface.">
+<meta property="og:title" content="Playful Interventions">
+<meta property="og:description" content="Ten definitions of play at Northeastern University by students in ARTG 3400 Playful Interventions, Fall 2026, each set in its own typeface.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght,BNCE,INFM,SPAC@300..800,-100..100,0..100,0..100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalnia:wdth,wght@100..125,100..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BioRhyme:wdth,wght@100..125,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:slnt,wdth,wght,CTRS@-10..0,50..200,100..900,0..85&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
+<style>
+  @property --wg { syntax: "<number>"; inherits: true; initial-value: 400; }
+  @property --wd { syntax: "<number>"; inherits: true; initial-value: 100; }
+  @property --sl { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --ro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --ct { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --so { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --op { syntax: "<number>"; inherits: true; initial-value: 20; }
+  @property --h  { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --inf { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --bn  { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+  :root {
+    --ink: #000; --paper: #fff; --quiet: #6b6b6b; --pop-l: .64;
+    --measure: 42rem;
+    --ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink: #fff; --paper: #000; --quiet: #9a9a9a; --pop-l: .78; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --ink: #fff; --paper: #000; --quiet: #9a9a9a; --pop-l: .78; color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--ui); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
+
+  header { max-width: var(--measure); margin-bottom: 3.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink); }
+  h1 {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 200;
+    font-size: clamp(2.75rem, 1.6rem + 4.5vw, 5rem); line-height: 1; letter-spacing: -.01em;
+    margin: 0 0 1rem;
+  }
+  .course { margin: 0 0 1.25rem; font-size: .875rem; color: var(--ink); }
+  .intro { margin: 0 0 1rem; }
+  button {
+    font: inherit; font-size: .875rem; cursor: pointer; padding: .3rem .8rem; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+  }
+  button:focus-visible, article:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  main { display: grid; gap: 3.5rem; }
+  article { outline: none; cursor: default; }
+  .who, .why { font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-variation-settings: normal; }
+  .who { font-size: .875rem; font-weight: 500; margin: 0 0 .6rem; }
+  .why { font-size: .8125rem; color: var(--quiet); margin: .75rem 0 0; }
+  .links, .why { max-width: var(--measure); }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1rem 0 0; font-family: var(--ui); font-size: .875rem; }
+  .links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  .links a:hover { text-decoration-thickness: 2px; }
+  .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .links + .why { margin-top: .4rem; }
+  .def { margin: 0; font-optical-sizing: auto; }
+  /* one size for every definition; --xs evens out the x-heights between typefaces */
+  .def { font-size: calc(clamp(1.1875rem, 1rem + .6vw, 1.5rem) * var(--xs, 1) * var(--fs, 1)); max-width: var(--measure); }
+  .fx-blur .def { --fs: .86; }
+  .serif .def { line-height: 1.5; }
+  .sans .def { line-height: 1.45; }
+
+  .foot { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-size: .875rem; max-width: var(--measure); }
+  .foot p { margin: 0 0 .75rem; }
+  .foot b { font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* every word reads its axes from custom properties; a font ignores axes it doesn't have */
+  .w, .l { font-variation-settings: "wght" var(--wg), "wdth" var(--wd), "slnt" var(--sl), "ROND" var(--ro), "CTRS" var(--ct), "INFM" var(--inf), "BNCE" var(--bn); }
+
+  /* signature word: grows on hover; side margins scale with its length so it doesn't overlap */
+  .sig {
+    white-space: nowrap; display: inline-block; transform-origin: 50% 75%;
+    transition: transform 700ms cubic-bezier(.3,1.3,.5,1), margin 700ms cubic-bezier(.3,1.3,.5,1);
+  }
+  .on .sig { transform: scale(1.22); margin: 0 calc(var(--ch, 6) * .06em); }
+
+  /* Derek, Kalnia (weight, width): a heartbeat spikes through the letters */
+  .sig-exploration .l { display: inline-block; }
+  .on .sig-exploration .l { animation: beat 5s ease-in-out infinite; animation-delay: calc(var(--j) * 160ms); }
+  @keyframes beat {
+    0%, 100% { transform: translateY(0); --wg: 400; --wd: 100; }
+    10% { transform: translateY(-.55em); --wg: 700; --wd: 125; }
+    20% { transform: translateY(.18em); --wg: 150; --wd: 100; }
+    30% { transform: translateY(0); --wg: 400; }
+  }
+
+  /* Lucas, Science Gothic (width 50-200, slant, contrast): swerves wide, settles slanted */
+  .fx-diversion .def { --wg: 360; }
+  .on .sig-diversion { animation: swerve 1.4s cubic-bezier(.3,0,.2,1) forwards; margin: 0 1em; }
+  @keyframes swerve {
+    0%   { --wd: 100; --sl: 0;   --ct: 0; }
+    40%  { --wd: 200; --sl: -10; --ct: 85; }
+    100% { --wd: 100; --sl: -10; --ct: 85; }
+  }
+
+  /* Annika, BioRhyme (weight 200-800): space opens, the word goes hairline and grows tall */
+  .sig-alone { transition: margin 900ms cubic-bezier(.65,0,.25,1), --wg 900ms ease, transform 900ms cubic-bezier(.65,0,.25,1); }
+  .on .sig-alone { margin: 0 1.6em; --wg: 200; transform: scale(1.4); }
+
+  /* Lydia, Bitter (weight): thin DM Sans grows up into heavy slab serifs */
+  .sig-rewarding .l { display: inline-block; position: relative; color: transparent; --wg: 800; }
+  .sig-rewarding .l::before, .sig-rewarding .l::after {
+    content: attr(data-c); position: absolute; inset: 0; text-align: center; color: var(--ink);
+    transition-duration: 900ms; transition-timing-function: cubic-bezier(.65,0,.25,1);
+    transition-delay: calc(var(--j) * 90ms);
+  }
+  .sig-rewarding .l::before { font-family: var(--ui); font-variation-settings: "wght" 100; transition-property: opacity; }
+  .sig-rewarding .l::after { clip-path: inset(100% 0 0 0); transition-property: clip-path; }
+  .on .sig-rewarding .l::before { opacity: 0; }
+  .on .sig-rewarding .l::after { clip-path: inset(0 0 0 0); }
+
+  /* Miles-Kabilito, Shantell Sans (informality, bounce, weight): softens (filter in JS) and loosens into handwriting */
+  .fx-blur .w { transition: --inf 900ms ease, --wg 900ms ease; }
+  .fx-blur.on .w { --inf: 100; --wg: 320; animation: loosen 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -90ms); }
+  @keyframes loosen { 0%, 100% { --bn: -70; } 50% { --bn: 70; } }
+
+  /* Thomas, Sofia Sans (weight 1-1000): letters flash from hairline to black */
+  @keyframes spark {
+    0%, 100% { opacity: 1; --wg: 400; }
+    8%  { opacity: 1; --wg: 1000; }
+    35% { opacity: .15; --wg: 1; }
+    60% { opacity: 1; --wg: 400; }
+  }
+  .on .sig-spark .l { animation: spark var(--d) ease-out var(--del) infinite; }
+
+  /* Thomas, swept: a gust lifts each letter in turn, heavy at the top of the lift */
+  .sig-swept .l { display: inline-block; }
+  .on .sig-swept .l { animation: swept 2.6s cubic-bezier(.3,0,.2,1) infinite; animation-delay: calc(var(--j) * 70ms); }
+  @keyframes swept {
+    0%, 100% { transform: none; --wg: 400; }
+    15% { transform: translate(.1em, -.4em) rotate(-8deg); --wg: 900; }
+    38% { transform: none; --wg: 400; }
+  }
+
+  /* Robiya, Inclusive Sans: the tracking opens */
+  .sig-gaps { transition: letter-spacing 900ms cubic-bezier(.65,0,.25,1); }
+  .on .sig-gaps { letter-spacing: .7em; margin-left: 1.1em; }
+
+  /* Harini, Atkinson Hyperlegible Next (weight 200-800): the words around her word ripple */
+  .on .w.near { animation: ripple 1.6s ease-in-out infinite; animation-delay: calc(var(--dist) * 90ms); }
+  @keyframes ripple { 0%, 100% { --wg: 400; } 30% { --wg: var(--peak); } }
+
+  /* Michelle, Fraunces (softness, wonk, weight): swells soft, bold and colorful */
+  .sig-positive {
+    --wg: 400; --so: 0;
+    transition: --wg 700ms cubic-bezier(.3,1.4,.5,1), --so 700ms ease, transform 700ms cubic-bezier(.3,1.3,.5,1), margin 700ms cubic-bezier(.3,1.3,.5,1);
+    transition-delay: calc(var(--k, 0) * 140ms);
+  }
+  .sig-positive, .sig-positive .l { font-variation-settings: "wght" var(--wg), "SOFT" var(--so), "WONK" var(--wk, 0); }
+  .on .sig-positive { --wg: 900; --so: 100; --wk: 1; }
+  .sig-positive .l { display: inline-block; }
+  .on .sig-positive .l { animation: bubble 2.6s ease-in-out infinite; animation-delay: var(--del); }
+  /* bubble letters: each feeling fills with her emotion color, outlined in black */
+  .sig-positive .l { transition: color 500ms ease; transition-delay: calc(var(--k, 0) * 140ms); }
+  .on .sig-positive .l {
+    color: var(--emo, var(--ink));
+    -webkit-text-stroke: .06em #000;
+    paint-order: stroke fill;
+  }
+  @keyframes hue { from { --h: 0; } to { --h: 360; } }
+  @keyframes bubble { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-.14em) scale(1.14); } }
+
+  /* Zixiu, Petrona: the words stretch thin and tall and the tracking tightens; letterforms stay as drawn */
+  .sig-squeeze { transition: letter-spacing 900ms cubic-bezier(.65,0,.25,1), transform 900ms cubic-bezier(.3,1.3,.5,1); }
+  .on .sig-squeeze { letter-spacing: -.08em; transform: scale(.8, 1.4); margin: 0; }
+
+  /* Zixiu, frustrating (Petrona weight): letters clench heavy and twitch, then relax and fade, the way frustration is remembered */
+  .sig-frustrating .l { display: inline-block; }
+  .on .sig-frustrating .l { animation: frustrate 2.6s cubic-bezier(.65,0,.25,1) forwards; animation-delay: calc(var(--j) * 60ms); }
+  @keyframes frustrate {
+    0%   { --wg: 400; opacity: 1; transform: none; }
+    22%  { --wg: 900; transform: translateY(-.05em) rotate(-4deg); }
+    30%  { --wg: 900; transform: translateY(.04em) rotate(4deg); }
+    38%  { --wg: 900; transform: none; }
+    100% { --wg: 200; opacity: .45; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .on .w, .on .sig .l { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Playful Interventions</h1>
+    <p class="course">Northeastern University, Fall 2026<br>ARTG 3400 Topics in Interaction Design Inquiry</p>
+    <p class="intro">This course asked three questions: What is play? Do Northeastern students do it? And can we design interfaces that encourage it?</p>
+    <p class="intro">To find out, students collected more than 40 observations of play on and beyond campus. Each student analyzed them in a Play Time Database, wrote their own definition of play, and designed a final intervention to bring more play to campus.</p>
+    <p class="links"><a href="https://docs.google.com/document/d/1C_s2YVcChuvmnbVyRf2NaD95oPb1_jB-Sc3mrsyxMSY/edit?tab=t.0#heading=h.e8789kncnlac" target="_blank" rel="noopener" aria-label="Course syllabus (opens in a new tab)">Course syllabus</a></p>
+  </header>
+
+  <main id="list"></main>
+  <footer class="foot">
+    <p>Definitions that use explore, exploring, exploration or exploratory are set in serif typefaces. All others are set in sans serif. Names and notes are set in DM Sans by Colophon Foundry; the title in Newsreader by Production Type.</p>
+  </footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="soft" x="-2%" y="-5%" width="104%" height="110%">
+      <feGaussianBlur id="softBlur" in="SourceGraphic" stdDeviation="0"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -6"/>
+    </filter>
+  </svg>
+</div>
+
+<script>
+const entries = [
+  { name: "Derek Immerman", text: "Play at Northeastern is a voluntary, purposeful, and spontaneous exploration; it is a choice to participate in an activity often completed for the enjoyment it brings." },
+  { name: "Lucas Balfanz", text: "Play is a state of being that can apply to an object or activity, which invokes an inadvertent positive emotion within you through a diversion of expectations, without serving a perceivable purpose, or invoking the feeling independently of or despite its purpose." },
+  { name: "Annika Kim", text: "Play at Northeastern is a voluntary and exploratory experience driven by curiosity, enjoyment and the freedom to engage with the world around us. It can happen alone or with others, does not need a specific goal, and can exist within activities that serve another purpose." },
+  { name: "Lydia Lute", text: "Play at Northeastern is a freely chosen, engaging, and repeatable experience of exploring the world through curiosity, movement, imagination, and discovery. It creates enjoyment and connection without requiring a specific goal or productive outcome. Play can emerge in unexpected moments, transform everyday objects into tools for exploration, and allow people to experiment and experience something simply for the joy of doing it. While all play is rewarding, not all rewarding experiences are play; play is distinguished by the freedom to explore, the opportunity for discovery, and the enjoyment of the experience itself." },
+  { name: "Miles-Kabilito Magoo", text: "I define play to be an ephemeral state of being, and the artifacts of this being, that transcends humanity, emboldening and rewarding playful behavior and mindsets. There is a level of intent and thoughtfulness inherent to play, that doesn’t overwhelm the lighthearted nature, but rather, complements it, resulting in engaging yet low-stakes experiences. There is a cultural and institutional context inherent in play, that covertly affects players’ experiences with play on an individual level and overtly affects the nature of play on a larger scale. With my context as a Black femme, play is rebellion against a world that insists it is a luxury I cannot afford; on the contrary, it is a matter of survival for myself and my communities. Play is rebellion against the world of profit and productivity, unapologetically holding space for the most freeform aspects of life without the need to box it up and ship it out. Play is a soft, resilient, necessary freedom for most, if not all lifeforms -- humanity most of all." },
+  { name: "Thomas Malvar", text: "Play at Northeastern is a choice to give extra effort or time to a mostly unplanned activity pursued for its own sake rather than toward a goal. It begins with a ‘spark’ that comes from a simple accident or deliberate plan that generates feelings of joy. It is also a shared experience of being swept up by others already playing." },
+  { name: "Robiya Sahibnazarova", text: "Play happens in the gaps, specifically when ordinary moments or spaces let us shift their purposes under rules we make ourselves, often sparked by curiosity and sustained by choice." },
+  { name: "Harini Mandalapu", text: "Play is the willingness to engage with an experience beyond what is required, driven by curiosity, experimentation, and a genuine desire to participate. Play can involve challenge, vulnerability, expression, and connection with others, and it does not necessarily have to be easy or consistently enjoyable. I believe our environment and the people around us shape whether we feel the freedom to participate, and that play happens when we use that freedom to engage with an experience and find personal enjoyment or meaning in it." },
+  { name: "Michelle Nikolaev", text: "Play is a state of being that people engage in for the sole purpose of the experience and the emotions it evokes, rather than the end result. Play at Northeastern grows as a voluntary, instinctual choice to explore and interact with our surroundings. It can be an individual or shared experience, initiated by desire, curiosity, challenge, instant gratification, chance, collection, urgency and visibility. And it results in positive feelings of joy, humor, focus, or wonder." },
+  { name: "Zixiu Zhong", text: "Play is often understood as an activity people pursue for enjoyment or exploration. However, a sense of play can also emerge while working through a challenge that takes patience and focus. Sometimes the satisfaction comes as a solution begins to take shape. Other times, it comes only after the challenge is complete, changing how even the frustrating parts of the experience are remembered." }
+];
+
+// each student: [effect, how to find the word, typeface, CSS stack, designer credit]
+const STUDENTS = {
+  "Derek Immerman":       ["exploration", /^exploration/,               "Kalnia", '"Kalnia", Georgia, serif', "Frida Medrano"],
+  "Annika Kim":           ["alone",       /^alone$/,                    "BioRhyme", '"BioRhyme", Rockwell, Georgia, serif', "Aoife Mooney"],
+  "Lydia Lute":           ["rewarding",   /^rewarding/,                 "Bitter", '"Bitter", Georgia, serif', "Sol Matas"],
+  "Michelle Nikolaev":    ["positive",    /^(joy|delight|contentment|curiosity|humor|focus|wonder)\b/i, "Fraunces", '"Fraunces", Georgia, serif', "Phaedra Charles and Flavia Zimbardi (Undercase Type)"],
+  "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co)"],
+  "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney, Vassil Kateliev and Brandon Buerkle"],
+  "Miles-Kabilito Magoo": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin with Arrow Type and Anya Danilova"],
+  "Thomas Malvar":        ["spark",       /spark/,                      "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Ani Petrova and Botio Nikoltchev (Lettersoup)"],
+  "Robiya Sahibnazarova": ["gaps",        /^gaps/,                      "Inclusive Sans", '"Inclusive Sans", "Helvetica Neue", Arial, sans-serif', "Olivia King"],
+  "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Braille Institute with Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden"]
+};
+// each student's Play Time Database
+const DB = {
+  "Derek Immerman": "https://sofiehodara.github.io/derek-database/",
+  "Lucas Balfanz": "https://lukebalfa.nz/artg3400/play-visualization/",
+  "Annika Kim": "https://sofiehodara.github.io/annika-database/",
+  "Lydia Lute": "https://sofiehodara.github.io/lydia-database/",
+  "Miles-Kabilito Magoo": "https://theplayprophecy.framer.website/",
+  "Thomas Malvar": "https://pages.github.khoury.northeastern.edu/tmalvar/PlaytimeDatabase/",
+  "Robiya Sahibnazarova": "https://sofiehodara.github.io/robiya-database/",
+  "Harini Mandalapu": "https://sofiehodara.github.io/harini-database/",
+  "Michelle Nikolaev": "https://sofiehodara.github.io/michelle-database/",
+  "Zixiu Zhong": "https://zixiuzhong.com/tools-and-time/#intro"
+};
+// each student's final intervention: add links here as they come in
+const FINAL = {
+  "Derek Immerman": "https://sofiehodara.github.io/derek-final/",
+  "Thomas Malvar": "https://sofiehodara.github.io/thomas-final/",
+  "Harini Mandalapu": [
+    ["Tidepool", "https://sofiehodara.github.io/harini-final-tidepool/"],
+    ["Table Trivia", "https://sofiehodara.github.io/harini-final-table-trivia/"],
+    ["Seesaw", "https://sofiehodara.github.io/harini-final-seesaw/"],
+    ["Roommate Mad Libs", "https://sofiehodara.github.io/harini-final-mad-libs/"]
+  ]
+};
+const LETTERS = new Set(["spark", "swept", "frustrating", "exploration", "rewarding", "positive"]);
+// second signature words, for students who have more than one
+const EXTRA = { "Thomas Malvar": [["swept", /^swept$/]], "Zixiu Zhong": [["frustrating", /^frustrating$/]] };
+
+// x-height of each face as a share of its font size, measured from its "x" glyph.
+// Each definition is scaled so every x-height lands on the same target.
+const XH = {
+  "Fraunces": .482, "BioRhyme": .471, "Sofia Sans": .488, "Atkinson Hyperlegible Next": .496, "Inclusive Sans": .500,
+  "Science Gothic": .500, "Petrona": .443, "Roboto Serif": .508, "Shantell Sans": .497,
+  "Kalnia": .515, "Bitter": .525
+};
+const XH_TARGET = .505;
+
+// Michelle's four emotion colors, taken from her Play Time Database.
+// Her site groups contentment with focus and delight with joy; curiosity goes with wonder.
+const EMO_COLORS = {
+  focus: "#118AB2", contentment: "#118AB2",
+  joy: "#FFD166", delight: "#FFD166",
+  humor: "#EF476F",
+  curiosity: "#06D6A0", wonder: "#06D6A0"
+};
+const explores = t => /explor/i.test(t);
+const sentences = t => (t.match(/[.;…](\s|$)/g) || []).length;
+
+// split a word into letters for screen, keep the whole word for screen readers
+function splitLetters(span) {
+  const word = span.textContent, chars = [...word];
+  span.textContent = "";
+  const sr = document.createElement("span"); sr.className = "sr"; sr.textContent = word;
+  const vis = document.createElement("span"); vis.setAttribute("aria-hidden", "true");
+  chars.forEach((c, j) => {
+    const l = document.createElement("span");
+    l.className = "l"; l.textContent = c; l.dataset.c = c;
+    l.style.setProperty("--j", j);
+    l.style.setProperty("--d", (0.95 + Math.random() * 1.4).toFixed(2) + "s");
+    l.style.setProperty("--del", (Math.random() * 0.6).toFixed(2) + "s");
+    vis.append(l);
+  });
+  span.append(sr, vis);
+}
+
+const softBlur = document.getElementById("softBlur");
+let softV = 0, softRaf = 0;
+function soften(p, on) {
+  cancelAnimationFrame(softRaf);
+  const start = softV, end = on ? 1.5 : 0, t0 = performance.now(), D = 700;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / D);
+    const ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    softV = start + (end - start) * ease;
+    softBlur.setAttribute("stdDeviation", softV.toFixed(3));
+    p.style.filter = softV > 0.03 ? "url(#soft)" : "";
+    if (k < 1) softRaf = requestAnimationFrame(step);
+  };
+  softRaf = requestAnimationFrame(step);
+}
+
+function activate(a, state) {
+  a.classList.toggle("on", state);
+  if (a.dataset.fx === "blur") soften(a.querySelector(".def"), state);
+}
+
+// touch screens have no hover: a definition wakes while it sits in the middle of the screen
+const touch = matchMedia("(hover: none)").matches;
+const io = new IntersectionObserver(list => list.forEach(en => activate(en.target, en.isIntersecting)), { rootMargin: "-40% 0px -40% 0px" });
+
+// alphabetical by last name
+const lastName = n => n.trim().split(/\s+/).pop();
+entries.sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)));
+
+const list = document.getElementById("list");
+entries.forEach(e => {
+  const [type, re, face, stack, by] = STUDENTS[e.name];
+  const ex = explores(e.text), long = sentences(e.text) >= 3;
+  const words = e.text.split(/\s+/);
+
+  const a = document.createElement("article");
+  a.className = `${ex ? "serif" : "sans"} ${long ? "body" : "display"} fx-${type}`;
+  a.dataset.fx = type;
+  a.tabIndex = 0;
+
+  const who = document.createElement("p");
+  who.className = "who"; who.textContent = e.name;
+
+  const p = document.createElement("p");
+  p.className = "def";
+  p.style.fontFamily = stack;
+  p.style.setProperty("--xs", (XH_TARGET / XH[face]).toFixed(3));
+  words.forEach((w, i) => {
+    const s = document.createElement("span");
+    s.className = "w"; s.textContent = w;
+    s.style.setProperty("--i", i);
+    p.append(s, i < words.length - 1 ? " " : "");
+  });
+
+  const links = document.createElement("p");
+  links.className = "links";
+  const makeLink = (label, url, aria) => {
+    const link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener";
+    link.textContent = label;
+    link.setAttribute("aria-label", `${e.name}’s ${aria || label} (opens in a new tab)`);
+    return link;
+  };
+  if (DB[e.name]) links.append(makeLink("Play Time Database", DB[e.name]));
+  const fin = FINAL[e.name];
+  if (typeof fin === "string") links.append(makeLink("Final Intervention", fin));
+  else if (Array.isArray(fin)) {
+    // several interventions: a label, then one link per piece
+    const group = document.createElement("span");
+    group.className = "group";
+    group.append("Final Interventions: ");
+    fin.forEach(([label, url], i) => {
+      group.append(makeLink(label, url, "final intervention " + label));
+      if (i < fin.length - 1) group.append(", ");
+    });
+    links.append(group);
+  }
+
+  const why = document.createElement("p");
+  why.className = "why";
+  let txt = `Set in ${face} by ${by}.`;
+  if (type === "rewarding") txt += " “Rewarding” begins in DM Sans by Colophon Foundry.";
+  if (type === "positive") txt += " Feeling colors from her Play Time Database.";
+  if (e.note) txt += " " + e.note;
+  why.textContent = txt;
+
+  a.append(who, p);
+  if (links.childElementCount) a.append(links);
+  a.append(why);
+  list.append(a);
+
+  if (re) {
+    const ws0 = [...p.querySelectorAll(".w")];
+    // Michelle's feelings: only the list after "positive feelings of", not her earlier "curiosity"
+    const from = type === "positive" ? ws0.findIndex(x => /^feelings$/.test(x.textContent)) + 1 : 0;
+    ws0.slice(from).filter(x => re.test(x.textContent)).forEach((s, k) => {
+      s.classList.add("sig", "sig-" + type);
+      s.style.setProperty("--ch", [...s.textContent].length);
+      s.style.setProperty("--k", k);
+      if (type === "positive") s.style.setProperty("--emo", EMO_COLORS[s.textContent.toLowerCase().replace(/[^a-z]/g, "")]);
+      if (LETTERS.has(type)) splitLetters(s);
+    });
+  }
+  (EXTRA[e.name] || []).forEach(([xt, xre]) => {
+    [...p.querySelectorAll(".w")].filter(x => xre.test(x.textContent)).forEach(s => {
+      s.classList.add("sig", "sig-" + xt);
+      s.style.setProperty("--ch", [...s.textContent].length);
+      if (LETTERS.has(xt)) splitLetters(s);
+    });
+  });
+  if (type === "environment") {
+    const ws = [...p.querySelectorAll(".w")];
+    const idx = ws.findIndex(x => x.classList.contains("sig-environment"));
+    ws.forEach((w, k) => {
+      const d = Math.abs(k - idx);
+      if (d > 0 && d <= 10) {
+        w.classList.add("near");
+        w.style.setProperty("--dist", d);
+        w.style.setProperty("--peak", 800 - d * 35);
+      }
+    });
+  }
+
+  if (touch) io.observe(a);
+  else {
+    a.addEventListener("pointerenter", () => activate(a, true));
+    a.addEventListener("pointerleave", () => activate(a, false));
+    a.addEventListener("focus", () => activate(a, true));
+    a.addEventListener("blur", () => activate(a, false));
+  }
+});
+
+</script>
+</body>
+</html>
