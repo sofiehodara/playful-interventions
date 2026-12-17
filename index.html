@@ -256,7 +256,7 @@ const entries = [
 // each student: [effect, how to find the word, typeface, CSS stack, designer credit]
 const STUDENTS = {
   "Derek Immerman":       ["exploration", /^exploration/,               "Kalnia", '"Kalnia", Georgia, serif', "Frida Medrano"],
-  "Annika Kim":           ["alone",       /^alone$/,                    "BioRhyme", '"BioRhyme", Rockwell, Georgia, serif', "Aoife Mooney"],
+  "Annika Kim":           ["alone",       null,                         "BioRhyme", '"BioRhyme", Rockwell, Georgia, serif', "Aoife Mooney"],
   "Lydia Lute":           ["rewarding",   /^rewarding/,                 "Bitter", '"Bitter", Georgia, serif', "Sol Matas"],
   "Michelle Nikolaev":    ["positive",    /^(joy|delight|contentment|curiosity|humor|focus|wonder)\b/i, "Fraunces", '"Fraunces", Georgia, serif', "Phaedra Charles and Flavia Zimbardi (Undercase Type)"],
   "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co)"],
@@ -283,13 +283,17 @@ const DB = {
 const FINAL = {
   "Derek Immerman": "derek.html",
   "Lucas Balfanz": "lucas.html",
-  "Lydia Lute": "https://sofiehodara.github.io/lydia-final/",
+  "Lydia Lute": "lydia.html",
   "Thomas Malvar": "https://sofiehodara.github.io/thomas-final/",
   "Harini Mandalapu": "harini.html"
 };
 const LETTERS = new Set(["spark", "swept", "frustrating", "exploration", "rewarding", "positive"]);
 // second signature words, for students who have more than one
-const EXTRA = { "Thomas Malvar": [["swept", /^swept$/]], "Zixiu Zhong": [["frustrating", /^frustrating$/]] };
+const EXTRA = {
+  "Annika Kim": [["alone", /^engage$/], ["alone", /^activities$/]],
+  "Thomas Malvar": [["swept", /^swept$/]],
+  "Zixiu Zhong": [["frustrating", /^frustrating$/]]
+};
 
 // x-height of each face as a share of its font size, measured from its "x" glyph.
 // Each definition is scaled so every x-height lands on the same target.

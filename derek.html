@@ -44,7 +44,9 @@
     .byline { margin: 0; color: var(--quiet); }
     h2 { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; }
     .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal h2 { font-size: 1.125rem; line-height: 1.55; }
     .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .proposal .proposal-type { margin: 1.25rem 0 0; font-size: 1.125rem; color: var(--ink); }
     .intervention { margin: 0 0 3.5rem; }
     .intervention-frame {
       width: 100%;
@@ -76,6 +78,9 @@
     }
     .tag dt { color: var(--quiet); }
     .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .tag-options { display: inline; }
+    .tag-options .selected { color: var(--ink); font-weight: 700; }
+    .tag-options .other { color: #aaa; font-weight: 400; }
     .links p { margin: 0 0 .75rem; }
     .links p:last-child { margin-bottom: 0; }
     .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
@@ -98,6 +103,7 @@
     <section class="proposal" aria-labelledby="proposal-title">
       <h2 id="proposal-title">Project Proposal: TrashTalk</h2>
       <p>Trash Talk is a digital interface that educates students about sustainable waste habits through a sorting challenge and a sustainability quiz. By playing these two games, players learn the rules of disposal for trash, recycling, and composting, reflect on their actions, and identify behaviors they can change to better align their habits with their values.</p>
+      <p class="proposal-type"><strong>Type of Play:</strong> Play for Impact</p>
     </section>
 
     <section class="intervention" aria-labelledby="intervention-title">
@@ -110,20 +116,20 @@
       <h2 id="tags-title">Project Details</h2>
       <dl class="tag-grid">
         <div class="tag">
-          <dt>Type of Play</dt>
-          <dd>Play for Impact</dd>
-        </div>
-        <div class="tag">
           <dt>Domain</dt>
-          <dd>Education</dd>
+          <dd class="tag-options"><span class="selected">Education</span><span class="other"> / Entertainment / Creative</span></dd>
         </div>
         <div class="tag">
           <dt>Group</dt>
-          <dd>Individual</dd>
+          <dd class="tag-options"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Mode</dt>
+          <dd class="tag-options"><span class="other">Physical / </span><span class="selected">Intellectual</span><span class="other"> / Mixed</span></dd>
         </div>
         <div class="tag">
           <dt>Medium</dt>
-          <dd>Digital</dd>
+          <dd class="tag-options"><span class="selected">Digital</span><span class="other"> / Analog / Mixed</span></dd>
         </div>
       </dl>
     </section>

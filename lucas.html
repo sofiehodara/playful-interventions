@@ -44,7 +44,9 @@
     .byline { margin: 0; color: var(--quiet); }
     h2 { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; }
     .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal h2 { font-size: 1.125rem; line-height: 1.55; }
     .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .proposal .proposal-type { margin: 1.25rem 0 0; font-size: 1.125rem; color: var(--ink); }
     .video { margin: 0 0 3.5rem; }
     .video video {
       display: block;
@@ -69,6 +71,10 @@
     }
     .tag dt { color: var(--quiet); }
     .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .tag-options { display: inline; }
+    .tag-options .selected { color: var(--ink); font-weight: 700; }
+    .tag-options .other { color: #aaa; font-weight: 400; }
+    .proposal a,
     .links a {
       color: inherit;
       text-decoration-thickness: 1px;
@@ -94,7 +100,8 @@
 
     <section class="proposal" aria-labelledby="proposal-title">
       <h2 id="proposal-title">Project Proposal: Play Room (Pinned)</h2>
-      <p>Play Room uses shape, color, and motion to invite travelers to play as they pin cities and add details to them. Through visibility, curiosity, challenge, and collectibles, familiar travel planning becomes playful exploration. The changing pins make engagement visible and aim to leave players feeling calm and joyful.</p>
+      <p>Play Room uses shape, color, and motion to invite travelers, from <a href="https://pinnedthat.com/sign-up" target="_blank" rel="noopener">Pinned That</a>, to explore their recorded travel data. Cities they have visited float through space as orb-like pins and gravitate into clusters based on commonalities. By abstracting familiar travel information such as price point, number of photos, or quality of food, the animated pins become a playful exploration, leaving players feeling calm and joyful.</p>
+      <p class="proposal-type"><strong>Type of Play:</strong> Design for Play</p>
     </section>
 
     <section class="video" aria-labelledby="video-title">
@@ -109,20 +116,20 @@
       <h2 id="tags-title">Project Details</h2>
       <dl class="tag-grid">
         <div class="tag">
-          <dt>Type of Play</dt>
-          <dd>Playful UX</dd>
-        </div>
-        <div class="tag">
           <dt>Domain</dt>
-          <dd>Entertainment</dd>
+          <dd class="tag-options"><span class="other">Education / </span><span class="selected">Entertainment</span><span class="other"> / Creative</span></dd>
         </div>
         <div class="tag">
           <dt>Group</dt>
-          <dd>Individual</dd>
+          <dd class="tag-options"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Mode</dt>
+          <dd class="tag-options"><span class="other">Physical / </span><span class="selected">Intellectual</span><span class="other"> / Mixed</span></dd>
         </div>
         <div class="tag">
           <dt>Medium</dt>
-          <dd>Digital</dd>
+          <dd class="tag-options"><span class="selected">Digital</span><span class="other"> / Analog / Mixed</span></dd>
         </div>
       </dl>
     </section>

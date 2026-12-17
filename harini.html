@@ -47,7 +47,9 @@
       font-weight: 700;
     }
     .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal h2 { font-size: 1.125rem; line-height: 1.55; }
     .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .proposal .proposal-type { margin: 1.25rem 0 0; font-size: 1.125rem; color: var(--ink); }
     .sites { margin: 0 0 3.5rem; }
     .site-grid {
       display: grid;
@@ -68,6 +70,25 @@
     .site:hover { background: #bcbcbc; transform: translateY(-2px); }
     .site:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
     .site strong { font-size: 1.25rem; }
+    .tags { margin: 0 0 3.5rem; }
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid #b9b9b9;
+    }
+    .tag dt { color: var(--quiet); }
+    .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .tag-options { display: inline; }
+    .tag-options .selected { color: var(--ink); font-weight: 700; }
+    .tag-options .other { color: #aaa; font-weight: 400; }
     .process a {
       color: inherit;
       text-decoration-thickness: 1px;
@@ -79,6 +100,7 @@
       .site-grid { grid-template-columns: 1fr; }
       .site { min-height: 11rem; }
       .proposal p { font-size: 1.05rem; }
+      .tag-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -93,6 +115,7 @@
     <section class="proposal" aria-labelledby="proposal-title">
       <h2 id="proposal-title">Project Proposal</h2>
       <p>Harini’s intervention creates playful encounters in everyday places: spaces for waiting, studying, shopping, living, and gathering. Across four site-specific experiences, ordinary routines become invitations to notice, experiment, and interact.</p>
+      <p class="proposal-type"><strong>Type of Play:</strong> Design for Play</p>
     </section>
 
     <section class="sites" aria-labelledby="sites-title">
@@ -111,6 +134,28 @@
           <strong>Apartment</strong>
         </a>
       </div>
+    </section>
+
+    <section class="tags" aria-labelledby="tags-title">
+      <h2 id="tags-title">Project Details</h2>
+      <dl class="tag-grid">
+        <div class="tag">
+          <dt>Domain</dt>
+          <dd class="tag-options"><span class="other">Education / Entertainment / </span><span class="selected">Creative</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Group</dt>
+          <dd class="tag-options"><span class="other">Individual / Communal / </span><span class="selected">Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Mode</dt>
+          <dd class="tag-options"><span class="other">Physical / </span><span class="other">Intellectual / </span><span class="selected">Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Medium</dt>
+          <dd class="tag-options"><span class="other">Digital / Analog / </span><span class="selected">Mixed</span></dd>
+        </div>
+      </dl>
     </section>
 
     <section class="process" aria-labelledby="process-title">
