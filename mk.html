@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="KABIZINE, a play-for-impact website by Miles-Kabilito Magoo.">
+  <title>Miles-Kabilito Magoo - Final Intervention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #fff;
+      --quiet: #676767;
+      --ui: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 6rem;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 3rem;
+    }
+    h1 {
+      margin: 0 0 .35rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: clamp(3rem, 8vw, 5.25rem);
+      line-height: 1;
+    }
+    .byline { margin: 0; color: var(--quiet); }
+    h2 { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; }
+    .proposal h2,
+    .ways h2,
+    .intervention h2,
+    .tags h2,
+    .links h2 { font-size: 1.125rem; line-height: 1.55; }
+    .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal h2 { font-size: 1.125rem; line-height: 1.55; }
+    .proposal p { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+    .proposal .proposal-type { margin: 1.25rem 0 0; font-size: 1.125rem; color: var(--ink); }
+    .ways { margin: 0 0 3.5rem; }
+    .way-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .way {
+      padding: 1.25rem;
+      border: 1px solid var(--ink);
+    }
+    .way h3 { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.3; }
+    .way p:last-child { margin: 0; line-height: 1.5; }
+    .intervention { margin: 0 0 3.5rem; }
+    .intervention-frame {
+      width: 100%;
+      height: min(70vh, 52rem);
+      min-height: 32rem;
+      display: block;
+      border: 1px solid var(--ink);
+      background: #eee;
+    }
+    .intervention-link,
+    .links a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+    .tags { margin: 0 0 3.5rem; }
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid #b9b9b9;
+    }
+    .tag dt { color: var(--quiet); }
+    .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .tag-options { display: inline; }
+    .tag-options .selected { color: var(--ink); font-weight: 700; }
+    .tag-options .other { color: #aaa; font-weight: 400; }
+    .links p { margin: 0 0 .75rem; }
+    .links p:last-child { margin-bottom: 0; }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
+      .proposal p { font-size: 1.05rem; }
+      .way-grid, .tag-grid { grid-template-columns: 1fr; }
+      .intervention-frame { height: 70vh; min-height: 28rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; Back to all definitions</a>
+    <header>
+      <h1>Miles-Kabilito Magoo</h1>
+      <p class="byline">Final Intervention</p>
+    </header>
+
+    <section class="proposal" aria-labelledby="proposal-title">
+      <h2 id="proposal-title">Project Proposal: KABIZINE</h2>
+      <p>A website for KABIZINE, MK’s Black LGBTQ+ centered social impact magazine. It uses play to encourage users to educate themselves (reading the magazine), be moved (an animated ARG) and take action (donating to the fundraiser and connecting with other community members), guiding them from curious bystander to active participant in support of the Black LGBTQ+ community.</p>
+      <p class="proposal-type"><strong>Type of Play:</strong> Play for Impact</p>
+    </section>
+
+    <section class="ways" aria-labelledby="ways-title">
+      <h2 id="ways-title">Playful Interactions</h2>
+      <ul class="way-grid">
+        <li class="way">
+          <h3>Read</h3>
+          <p>Browse a library of zines, comics, animations and illustrations, and open each one in an interactive reader.</p>
+        </li>
+        <li class="way">
+          <h3>Uncover the ARG</h3>
+          <p>Secret pages hide puzzle pieces that unlock the story’s lore and animation.</p>
+        </li>
+        <li class="way">
+          <h3>Donate</h3>
+          <p>Support the KABIZINE fundraiser by donating directly or buying digital zines.</p>
+        </li>
+        <li class="way">
+          <h3>Giving Flowers</h3>
+          <p>Donations grow a shared garden in the Village. Search to spot your contribution or a friend’s.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="intervention" aria-labelledby="intervention-title">
+      <h2 id="intervention-title">KABIZINE</h2>
+      <iframe class="intervention-frame" src="https://sk-kabizine.vercel.app/home" title="KABIZINE final intervention" loading="lazy" allow="fullscreen; autoplay"></iframe>
+      <p><a class="intervention-link" href="https://sk-kabizine.vercel.app/home" target="_blank" rel="noopener">Open KABIZINE in a new tab</a></p>
+    </section>
+
+    <section class="tags" aria-labelledby="tags-title">
+      <h2 id="tags-title">Project Details</h2>
+      <dl class="tag-grid">
+        <div class="tag">
+          <dt>Domain</dt>
+          <dd class="tag-options"><span class="selected">Education</span><span class="other"> / Entertainment / Creative</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Group</dt>
+          <dd class="tag-options"><span class="other">Individual / Communal / </span><span class="selected">Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Mode</dt>
+          <dd class="tag-options"><span class="other">Physical / </span><span class="selected">Intellectual</span><span class="other"> / Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Medium</dt>
+          <dd class="tag-options"><span class="selected">Digital</span><span class="other"> / Analog / Mixed</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="links" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      <p><a href="assets/mk-proposal.pdf" target="_blank" rel="noopener">Proposal</a></p>
+      <p><a href="assets/mk-process.pdf" target="_blank" rel="noopener">Process</a></p>
+    </section>
+  </main>
+</body>
+</html>
