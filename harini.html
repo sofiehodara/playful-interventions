@@ -158,11 +158,13 @@
     .tag-options { display: inline; }
     .tag-options .selected { color: var(--ink); font-weight: 700; }
     .tag-options .other { color: #aaa; font-weight: 400; }
-    .process a {
+    .links a {
       color: inherit;
       text-decoration-thickness: 1px;
       text-underline-offset: .22em;
     }
+    .links p { margin: 0 0 .75rem; }
+    .links p:last-child { margin-bottom: 0; }
     .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
     @media (max-width: 640px) {
       .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
@@ -220,7 +222,6 @@
         <img src="assets/Harini/Harini_nfc chip front.png" alt="NFC chip front">
         <img src="assets/Harini/Harini_nfc chip back.png" alt="NFC chip back">
       </div>
-      <p><a href="assets/Harini/Harini Mandalapu_Final.pdf" target="_blank" rel="noopener">View Harini’s process</a></p>
     </section>
 
     <section class="tags" aria-labelledby="tags-title">
@@ -243,6 +244,12 @@
           <dd class="tag-options"><span class="other">Digital / Analog / </span><span class="selected">Mixed</span></dd>
         </div>
       </dl>
+    </section>
+
+    <section class="links" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      <p><a href="assets/Harini/Harini Mandalapu_Final.pdf" target="_blank" rel="noopener">Process</a></p>
+      <p><a href="https://sofiehodara.github.io/harini-database/" target="_blank" rel="noopener">Play Time Database</a></p>
     </section>
 
   </main>
