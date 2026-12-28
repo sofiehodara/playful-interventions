@@ -262,7 +262,7 @@ const STUDENTS = {
   "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co)"],
   "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney, Vassil Kateliev and Brandon Buerkle"],
   "Miles-Kabilito Magoola": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin with Arrow Type and Anya Danilova"],
-  "Thomas Malvar":        ["spark",       /spark/,                      "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Ani Petrova and Botio Nikoltchev (Lettersoup)"],
+  "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Ani Petrova and Botio Nikoltchev (Lettersoup)"],
   "Robiya Sahibnazarova": ["gaps",        /^gaps/,                      "Inclusive Sans", '"Inclusive Sans", "Helvetica Neue", Arial, sans-serif', "Olivia King"],
   "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Braille Institute with Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden"]
 };
@@ -293,7 +293,6 @@ const LETTERS = new Set(["spark", "swept", "frustrating", "exploration", "reward
 // second signature words, for students who have more than one
 const EXTRA = {
   "Annika Kim": [["alone", /^engage$/], ["alone", /^activities$/]],
-  "Thomas Malvar": [["swept", /^swept$/]],
   "Zixiu Zhong": [["frustrating", /^frustrating$/]]
 };
 
