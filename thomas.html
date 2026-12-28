@@ -61,10 +61,19 @@
       background: #eee;
     }
     .intervention-link,
+    .documentation a,
     .links a {
       color: inherit;
       text-decoration-thickness: 1px;
       text-underline-offset: .22em;
+    }
+    .documentation { margin: 0 0 3.5rem; }
+    .documentation video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #111;
     }
     .tags { margin: 0 0 3.5rem; }
     .tag-grid {
@@ -114,6 +123,14 @@
       <h2 id="intervention-title">Nutrition Showdown</h2>
       <iframe class="intervention-frame" src="https://tommymalvar.github.io/Nutrition_Showdown/" title="Nutrition Showdown final intervention" loading="lazy" allow="fullscreen; autoplay"></iframe>
       <p><a class="intervention-link" href="https://tommymalvar.github.io/Nutrition_Showdown/" target="_blank" rel="noopener">Open Nutrition Showdown in a new tab</a></p>
+    </section>
+
+    <section class="documentation" aria-labelledby="documentation-title">
+      <h2 id="documentation-title">Documentation</h2>
+      <video controls playsinline preload="metadata">
+        <source src="assets/Thomas_doc.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
     </section>
 
     <section class="tags" aria-labelledby="tags-title">
