@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Arboretum Scavenger Hunt, a design-for-play intervention by Michelle Nikolaev, Robiya Sahibnazarova and Annika Kim.">
+  <title>Arboretum Scavenger Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #fff;
+      --quiet: #676767;
+      --leaf: #2a4633;
+      --ui: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 6rem;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 2rem;
+    }
+    h1 {
+      margin: 0 0 .35rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+      line-height: 1.02;
+    }
+    .byline { margin: 0; color: var(--quiet); }
+    h2 { margin: 0 0 .75rem; font-size: 1.125rem; line-height: 1.55; font-weight: 700; }
+
+    .cover { margin: 0 0 3rem; }
+    .cover img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    figcaption { margin-top: .5rem; font-size: .875rem; color: var(--quiet); }
+
+    .proposal { max-width: 42rem; margin: 0 0 3.5rem; }
+    .proposal p { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
+    .proposal .proposal-type { margin: 1.25rem 0 0; }
+
+    .proposal .how { margin: 1.25rem 0 .5rem; }
+    .how-list { margin: 0; padding-left: 1.5rem; font-size: 1.125rem; line-height: 1.55; }
+    .how-list li { margin: 0 0 .5rem; padding-left: .25rem; }
+    .proposal .play-here { margin: 1rem 0 0; }
+    .play-here a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+    .names { margin: .5rem 0 .25rem; font-size: 1.25rem; font-weight: 500; }
+
+    .design-process { margin: 0 0 3.5rem; }
+    .carousel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .carousel-nav { display: flex; gap: .5rem; }
+    .carousel-nav button {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .carousel-nav button:hover { background: var(--ink); color: var(--paper); }
+    .carousel-nav button:disabled { opacity: .3; cursor: default; background: var(--paper); color: var(--ink); }
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 85%;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      outline: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .slide { margin: 0; scroll-snap-align: start; }
+    .slide img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid #ddd;
+      cursor: zoom-in;
+    }
+
+    .documentation { margin: 0 0 3.5rem; }
+    .gallery { columns: 3 14rem; column-gap: .5rem; }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 .5rem;
+      break-inside: avoid;
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      place-items: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, .9);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 4rem); cursor: zoom-out; }
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 2.25rem;
+      padding: 1rem;
+      cursor: pointer;
+    }
+    .lightbox-arrow.left { left: .25rem; }
+    .lightbox-arrow.right { right: .25rem; }
+    .lightbox-caption { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; color: #ddd; font-size: .9rem; }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .tags { margin: 0 0 3.5rem; }
+    .tag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid #b9b9b9;
+    }
+    .tag dt { color: var(--quiet); }
+    .tag dd { margin: 0; font-weight: 700; text-align: right; }
+    .tag-options .selected { color: var(--ink); font-weight: 700; }
+    .tag-options .other { color: #aaa; font-weight: 400; }
+
+    .links a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+    .links p { margin: 0 0 .75rem; }
+    .links p:last-child { margin-bottom: 0; }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
+      .proposal p { font-size: 1.05rem; }
+      .tag-grid { grid-template-columns: 1fr; }
+      .how-list { font-size: 1.05rem; }
+      .carousel { grid-auto-columns: 92%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; Back to all definitions</a>
+    <header>
+      <h1>Arboretum Scavenger Hunt</h1>
+      <p class="names">Michelle Nikolaev, Robiya Sahibnazarova &amp; Annika Kim</p>
+    </header>
+
+    <figure class="cover">
+      <img class="zoom" src="assets/Arb/web/cover.jpg" alt="Three students in a campus park, two bent over at the base of a tree and one checking her phone, searching for a hidden leaf clue">
+      <figcaption>Classmates hunting for a hidden leaf clue during the playtest.</figcaption>
+    </figure>
+
+    <section class="proposal" aria-labelledby="proposal-title">
+      <h2 id="proposal-title">Project Proposal</h2>
+      <p>Working as a team, Michelle, Robiya and Annika used the Northeastern Arboretum as a starting point for their final intervention. They designed and prototyped a scavenger hunt for undergraduate students to get them noticing the trees they walk past every day.</p>
+      <p class="how">How it works:</p>
+      <ol class="how-list">
+        <li>Students receive a clue: “Exit Stearns Center and walk along the sidewalk west until you find the first tree in the row whose name starts with an ‘E’.”</li>
+        <li>Look for the tree! Students need to track down the tree by reading the labels.</li>
+        <li>Once the tree is found, they photograph and upload it to the app.</li>
+        <li>They learn a fact about the tree, and their score goes on a shared leaderboard to encourage them to play again.</li>
+      </ol>
+      <p class="play-here">On campus? <a href="https://sofiehodara.github.io/annika-final/" target="_blank" rel="noopener">Play here</a>. Hint: start at Stearns Center.</p>
+      <p class="proposal-type"><strong>Type of Play:</strong> Design for Play</p>
+    </section>
+
+    <section class="design-process" aria-labelledby="process-title">
+      <div class="carousel-head">
+        <h2 id="process-title">Design Process</h2>
+        <div class="carousel-nav">
+          <button type="button" class="prev" aria-label="Previous process image">&larr;</button>
+          <button type="button" class="next" aria-label="Next process image">&rarr;</button>
+        </div>
+      </div>
+      <div class="carousel" tabindex="0" aria-label="Design process images">
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/1-storyboard.jpg" alt="Six-panel storyboard of a student discovering, searching for and photographing a plant" loading="lazy">
+            <figcaption>Storyboard</figcaption>
+          </figure>
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/2-sitemap.jpg" alt="Sitemap linking the Home, Hunt, Ranks and Map tabs" loading="lazy">
+            <figcaption>Sitemap</figcaption>
+          </figure>
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/3-sketches.jpg" alt="Early sketches of the app and website" loading="lazy">
+            <figcaption>Sketches</figcaption>
+          </figure>
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/4-moodboard.jpg" alt="Moodboard of botanical websites and green palettes" loading="lazy">
+            <figcaption>Moodboard</figcaption>
+          </figure>
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/5-design-system.jpg" alt="Design system with the Ralgine typeface and a green palette" loading="lazy">
+            <figcaption>Design System</figcaption>
+          </figure>
+          <figure class="slide">
+            <img class="zoom" data-group="process" src="assets/Arb/web/process/6-finalscreens.jpg" alt="Final app screens: home, clue, camera, found plant, letters and map" loading="lazy">
+            <figcaption>Final Screens</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="documentation" aria-labelledby="docs-title">
+      <h2 id="docs-title">Documentation</h2>
+      <div class="gallery">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6978.jpg" alt="Classmates heading down a brick sidewalk to the first clue" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6979.jpg" alt="The group walking along Huntington Avenue" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6982.jpg" alt="A student checking a young tree beside a mural" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6983.jpg" alt="A student photographing a young tree beside a mural" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6986.jpg" alt="Players crossing a brick plaza toward the next tree" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6993.jpg" alt="A student searching under a weeping tree" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_6998.jpg" alt="A player waiting by the blue chairs while others search a tree" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_1837.jpg" alt="The team walking toward a tree outside a brick building" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_1839.jpg" alt="Players gathered around a tree on the lawn" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_1821.jpg" alt="Presenting the process boards and leaf cards" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_1829.jpg" alt="Pointing out a board during the final presentation" loading="lazy">
+        <img class="zoom" data-group="docs" src="assets/Arb/web/docs/IMG_1835.jpg" alt="Walking through the process boards at the final presentation" loading="lazy">
+      </div>
+    </section>
+
+    <section class="tags" aria-labelledby="tags-title">
+      <h2 id="tags-title">Project Details</h2>
+      <dl class="tag-grid">
+        <div class="tag">
+          <dt>Domain</dt>
+          <dd class="tag-options"><span class="other">Education / </span><span class="selected">Entertainment</span><span class="other"> / Creative</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Group</dt>
+          <dd class="tag-options"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Mode</dt>
+          <dd class="tag-options"><span class="other">Physical / Intellectual / </span><span class="selected">Mixed</span></dd>
+        </div>
+        <div class="tag">
+          <dt>Medium</dt>
+          <dd class="tag-options"><span class="other">Digital / Analog / </span><span class="selected">Mixed</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="links" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      <p><a href="assets/Arb/Arboretum Scavenger Hunt  Design for Play Final.pdf" target="_blank" rel="noopener">Process</a></p>
+      <p><a href="https://sofiehodara.github.io/annika-final/" target="_blank" rel="noopener">Prototype</a></p>
+      <p><a href="https://sofiehodara.github.io/michelle-database/" target="_blank" rel="noopener">Michelle’s Play Time Database</a></p>
+      <p><a href="https://sofiehodara.github.io/robiya-database/" target="_blank" rel="noopener">Robiya’s Play Time Database</a></p>
+      <p><a href="https://sofiehodara.github.io/annika-database/" target="_blank" rel="noopener">Annika’s Play Time Database</a></p>
+    </section>
+  </main>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="lightbox-arrow left" type="button" aria-label="Previous image">&larr;</button>
+    <img alt="">
+    <button class="lightbox-arrow right" type="button" aria-label="Next image">&rarr;</button>
+    <p class="lightbox-caption"></p>
+  </div>
+  <script>
+    // lightbox: click any image; arrows step through its group (process or docs)
+    const lightbox = document.querySelector(".lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+    let group = [], index = 0;
+    const show = i => {
+      index = (i + group.length) % group.length;
+      const img = group[index];
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      const label = img.closest("figure")?.querySelector("figcaption")?.textContent.trim();
+      lightboxCaption.textContent = group.length > 1 ? `${label || img.alt} (${index + 1} of ${group.length})` : "";
+      lightbox.querySelectorAll(".lightbox-arrow").forEach(b => b.hidden = group.length < 2);
+    };
+    const open = img => {
+      group = img.dataset.group ? [...document.querySelectorAll(`img[data-group="${img.dataset.group}"]`)] : [img];
+      show(group.indexOf(img));
+      lightbox.hidden = false;
+      lightbox.classList.add("open");
+    };
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.hidden = true;
+    };
+    document.querySelectorAll("img.zoom").forEach(image => {
+      image.tabIndex = 0;
+      image.addEventListener("click", () => open(image));
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(image);
+        }
+      });
+    });
+    lightbox.addEventListener("click", event => { if (event.target === lightbox || event.target === lightboxImage) closeLightbox(); });
+    lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.querySelector(".lightbox-arrow.left").addEventListener("click", () => show(index - 1));
+    lightbox.querySelector(".lightbox-arrow.right").addEventListener("click", () => show(index + 1));
+    document.addEventListener("keydown", event => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") show(index - 1);
+      if (event.key === "ArrowRight") show(index + 1);
+    });
+
+    // design process carousel: arrow buttons move one slide
+    const track = document.querySelector(".carousel");
+    const prev = document.querySelector(".carousel-nav .prev");
+    const next = document.querySelector(".carousel-nav .next");
+    const step = () => track.querySelector(".slide").offsetWidth + 16;
+    const update = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  </script>
+</body>
+</html>
