@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="About Playful Interventions: course terms, the typefaces behind each definition of play, and how AI was used.">
+  <title>Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Bitter:wght@100..900&family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Shantell+Sans:wght@300..800&family=Inclusive+Sans:wght@300..700&family=Kalnia:wdth,wght@100..125,100..700&family=Newsreader:ital,opsz,wght@1,6..72,200..800&family=Petrona:wght@100..900&family=BioRhyme:wdth,wght@100..125,200..800&family=Science+Gothic:wdth,wght@50..200,100..900&family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #fff;
+      --quiet: #676767;
+      --ui: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 6rem;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 3rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+      line-height: 1.02;
+    }
+    h2 { margin: 0 0 .75rem; font-size: 1.125rem; line-height: 1.55; }
+    section { margin: 0 0 3.5rem; }
+    section > p { max-width: 42rem; margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--ink); }
+
+    .terms { margin: 0; max-width: 42rem; }
+    .terms div { padding: .75rem 0; border-bottom: 1px solid #ddd; }
+    .terms div:first-child { border-top: 1px solid #ddd; }
+    .terms dt { font-weight: 700; }
+    .terms dd { margin: .2rem 0 0; line-height: 1.5; }
+    .terms .ask { display: block; margin-top: .4rem; color: var(--quiet); }
+    .terms .group { padding-top: 1.5rem; border-top: 0; color: var(--quiet); font-size: .875rem; }
+
+    .faces { margin: 0; padding: 0; list-style: none; }
+    .face {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid #ddd;
+    }
+    .face:last-child { border-bottom: 1px solid #ddd; }
+    .specimen { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; margin: 0 0 .35rem; }
+    .face-name { margin: 0; font-weight: 700; }
+    .face-by { margin: .15rem 0 0; color: var(--quiet); font-size: .875rem; line-height: 1.45; }
+    .face p.note { margin: 0 0 .5rem; line-height: 1.5; }
+    .face .meta { margin: 0; color: var(--quiet); font-size: .875rem; line-height: 1.5; }
+    .face .student { margin: 0 0 .35rem; font-weight: 500; }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
+      section > p { font-size: 1.05rem; }
+      .face { grid-template-columns: 1fr; gap: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; Back to all definitions</a>
+    <header>
+      <h1>Info</h1>
+    </header>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>Playful Interventions collects the work of ARTG 3400 Topics in Interaction Design Inquiry at Northeastern University, Fall 2026, taught by Sofie Hodara. Students studied play on and around campus, defined it in their own words and designed interventions to bring more of it to campus.</p>
+    </section>
+
+    <section aria-labelledby="terms-title">
+      <h2 id="terms-title">Course Terms</h2>
+      <dl class="terms">
+        <div><dt>Observation of play</dt><dd>A documented moment of someone playing, on or beyond campus, collected by a student.</dd></div>
+        <div><dt>Definition of play</dt><dd>Each student’s own statement of what play is, written after analyzing the class’s observations.</dd></div>
+        <div><dt>Play Time Database</dt><dd>Each student’s interactive visualization of the class’s observations of play.</dd></div>
+        <div><dt>Final intervention</dt><dd>A designed experience, digital or physical, that brings more play to campus.</dd></div>
+
+        <div class="group">Types of Play</div>
+        <div><dt>Playful UX</dt><dd>When the functional goal of a product, interface, or experience stays exactly the same, but delight is added on top of it — play doesn’t change what the thing does, it changes how it feels to the user.<span class="ask">We can ask: What difference do these moments of joy (e.g., balloons alongside the “Happy Birthday” effect) really make?</span></dd></div>
+        <div><dt>Play for Impact</dt><dd>Play for Impact is found in interfaces or interactive experiences that use play’s voluntary, immersive qualities in service of a specific goal. Designers can borrow play’s power to absorb a person and direct that engagement toward a specific behavior they want to see happen.<span class="ask">This raises an open question: when does a playful nudge (an enjoyable interaction) start being manipulation?</span></dd></div>
+        <div><dt>Design for Play</dt><dd>Design for Play is the design of interactive experiences with no goal, no task to be done — they exist purely for open-ended engagement, exploration, and experimentation. They can foreground humor, reflection, or joy. There is nothing specific to accomplish, except the experience itself.<span class="ask">We can ask: who is truly playing — the designer, the player, or both? And does it really matter?</span></dd></div>
+
+        <div class="group">Project details</div>
+        <div><dt>Domain</dt><dd>What the play serves: education, entertainment or creative expression.</dd></div>
+        <div><dt>Group</dt><dd>Whether people play alone (individual), together (communal) or either way (mixed).</dd></div>
+        <div><dt>Mode</dt><dd>Whether the play engages the body (physical), the mind (intellectual) or both (mixed).</dd></div>
+        <div><dt>Medium</dt><dd>Whether the play happens on a screen (digital), in the physical world (analog) or across both (mixed).</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="ai-title">
+      <h2 id="ai-title">AI Disclosure</h2>
+      <p>The website’s code was written with AI coding tools (Claude Code, GitHub Copilot), and AI helped edit some project descriptions. AI tools were also used to crop, resize and compress the photos, process images and videos on this site. Some students also used AI tools in their own process or final interventions.</p>
+    </section>
+
+    <section aria-labelledby="type-title">
+      <h2 id="type-title">Typefaces</h2>
+      <p>Each definition of play on the homepage is set in its own typeface, chosen to match its voice. Definitions that use explore, exploring, exploration or exploratory are set in serif typefaces; all others are set in sans serif. Every typeface is open source and served by Google Fonts. Each definition is scaled so their lowercase letters share the same height, and hovering over or focusing on a definition sets one of its words in motion using the typeface’s variable axes.</p>
+      <ul class="faces">
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: 'Science Gothic'; font-weight: 600; font-stretch: 130%;">play</p>
+            <p class="face-name">Science Gothic</p>
+            <p class="face-by">Thomas Phinney, Vassil Kateliev and Brandon Buerkle</p>
+          </div>
+          <div>
+            <p class="student">Lucas Balfanz</p>
+            <p class="note">“Diversion” swerves wide, then settles into a slant.</p>
+            <p class="meta">Sans serif · on Google Fonts since 2025 · animates width, slant and contrast</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: Kalnia;">play</p>
+            <p class="face-name">Kalnia</p>
+            <p class="face-by">Frida Medrano</p>
+          </div>
+          <div>
+            <p class="student">Derek Immerman</p>
+            <p class="note">A heartbeat spikes through the letters of “exploration.”</p>
+            <p class="meta">Serif · on Google Fonts since 2023 · animates weight and width</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: BioRhyme; font-weight: 500;">play</p>
+            <p class="face-name">BioRhyme</p>
+            <p class="face-by">Aoife Mooney</p>
+          </div>
+          <div>
+            <p class="student">Annika Kim</p>
+            <p class="note">Space opens around “alone,” “engage” and “activities” as they thin to a hairline and grow tall.</p>
+            <p class="meta">Serif · on Google Fonts since 2016 · animates weight</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: Bitter;">play</p>
+            <p class="face-name">Bitter</p>
+            <p class="face-by">Sol Matas</p>
+          </div>
+          <div>
+            <p class="student">Lydia Lutake</p>
+            <p class="note">“Rewarding” begins in thin DM Sans and grows into heavy slab serifs.</p>
+            <p class="meta">Serif · on Google Fonts since 2011 · animates weight</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: Fraunces; font-weight: 700; font-variation-settings: 'SOFT' 100, 'WONK' 1;">play</p>
+            <p class="face-name">Fraunces</p>
+            <p class="face-by">Phaedra Charles and Flavia Zimbardi (Undercase Type)</p>
+          </div>
+          <div>
+            <p class="student">Michelle Nikolaev</p>
+            <p class="note">Her feeling words swell soft, bold and wonky, filled with emotion colors from her Play Time Database.</p>
+            <p class="meta">Serif · on Google Fonts since 2020 · animates softness, wonk and weight</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: Petrona;">play</p>
+            <p class="face-name">Petrona</p>
+            <p class="face-by">Ringo R. Seeber (Glyph Co)</p>
+          </div>
+          <div>
+            <p class="student">Zixiu Zhong</p>
+            <p class="note">“Challenge” and “satisfaction” stretch thin and tall as the spacing tightens; “frustrating” jolts heavy and tilts side to side.</p>
+            <p class="meta">Serif · on Google Fonts since 2020 · animates weight</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: 'Shantell Sans'; font-weight: 500;">play</p>
+            <p class="face-name">Shantell Sans</p>
+            <p class="face-by">Shantell Martin with Arrow Type and Anya Danilova</p>
+          </div>
+          <div>
+            <p class="student">Miles-Kabilito Magoola</p>
+            <p class="note">The whole definition softens and loosens into handwriting.</p>
+            <p class="meta">Display · on Google Fonts since 2023 · animates informality, bounce and weight</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: 'Sofia Sans'; font-weight: 700;">play</p>
+            <p class="face-name">Sofia Sans</p>
+            <p class="face-by">Ani Petrova and Botio Nikoltchev (Lettersoup)</p>
+          </div>
+          <div>
+            <p class="student">Thomas Malvar</p>
+            <p class="note">“Spark” flashes from hairline to black; a gust lifts each letter of “swept” in turn.</p>
+            <p class="meta">Sans serif · on Google Fonts since 2021 · animates weight, from 1 to 1000</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: 'Inclusive Sans'; letter-spacing: .12em;">play</p>
+            <p class="face-name">Inclusive Sans</p>
+            <p class="face-by">Olivia King</p>
+          </div>
+          <div>
+            <p class="student">Robiya Sahibnazarova</p>
+            <p class="note">The letters of “gaps” spread apart.</p>
+            <p class="meta">Sans serif · on Google Fonts since 2023 · animates letter spacing</p>
+          </div>
+        </li>
+        <li class="face">
+          <div>
+            <p class="specimen" style="font-family: 'Atkinson Hyperlegible Next'; font-weight: 300;">play</p>
+            <p class="face-name">Atkinson Hyperlegible Next</p>
+            <p class="face-by">Braille Institute with Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden</p>
+          </div>
+          <div>
+            <p class="student">Harini Mandalapu</p>
+            <p class="note">The words around “environment” ripple outward.</p>
+            <p class="meta">Sans serif · on Google Fonts since 2025 · designed for readers with low vision · animates weight</p>
+          </div>
+        </li>
+      </ul>
+      <p style="margin-top: 1.5rem;">Names, notes and project pages are set in DM Sans by Colophon Foundry. Titles are set in Newsreader by Production Type.</p>
+    </section>
+
+    <section aria-labelledby="colophon-title">
+      <h2 id="colophon-title">Colophon</h2>
+      <p>Built with HTML, CSS and JavaScript and hosted on GitHub Pages. Final interventions and Play Time Databases are linked from each student’s entry on the homepage. All student work belongs to its creators.</p>
+    </section>
+  </main>
+</body>
+</html>
