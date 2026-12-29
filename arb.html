@@ -167,6 +167,7 @@
     .tag dd { margin: 0; font-weight: 700; text-align: right; }
     .tag-options .selected { color: var(--ink); font-weight: 700; }
     .tag-options .other { color: #aaa; font-weight: 400; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     .links a {
       color: inherit;
@@ -199,7 +200,7 @@
     </figure>
 
     <section class="proposal" aria-labelledby="proposal-title">
-      <h2 id="proposal-title">Project Proposal</h2>
+      <h2 id="proposal-title">Description</h2>
       <p>Working as a team, Michelle, Robiya and Annika used the Northeastern Arboretum as a starting point for their final intervention. They designed and prototyped a scavenger hunt for undergraduate students to get them noticing the trees they walk past every day.</p>
       <p class="how">How it works:</p>
       <ol class="how-list">
@@ -271,19 +272,19 @@
       <dl class="tag-grid">
         <div class="tag">
           <dt>Domain</dt>
-          <dd class="tag-options"><span class="other">Education / </span><span class="selected">Entertainment</span><span class="other"> / Creative</span></dd>
+          <dd class="tag-options"><span class="sr-only">Entertainment</span><span aria-hidden="true"><span class="other">Education / </span><span class="selected">Entertainment</span><span class="other"> / Creative</span></span></dd>
         </div>
         <div class="tag">
           <dt>Group</dt>
-          <dd class="tag-options"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></dd>
+          <dd class="tag-options"><span class="sr-only">Individual</span><span aria-hidden="true"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></span></dd>
         </div>
         <div class="tag">
           <dt>Mode</dt>
-          <dd class="tag-options"><span class="other">Physical / Intellectual / </span><span class="selected">Mixed</span></dd>
+          <dd class="tag-options"><span class="sr-only">Mixed</span><span aria-hidden="true"><span class="other">Physical / Intellectual / </span><span class="selected">Mixed</span></span></dd>
         </div>
         <div class="tag">
           <dt>Medium</dt>
-          <dd class="tag-options"><span class="other">Digital / Analog / </span><span class="selected">Mixed</span></dd>
+          <dd class="tag-options"><span class="sr-only">Mixed</span><span aria-hidden="true"><span class="other">Digital / Analog / </span><span class="selected">Mixed</span></span></dd>
         </div>
       </dl>
     </section>
@@ -297,12 +298,12 @@
       <p><a href="https://sofiehodara.github.io/annika-database/" target="_blank" rel="noopener">Annika’s Play Time Database</a></p>
     </section>
   </main>
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-describedby="lightbox-caption" hidden>
     <button class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
     <button class="lightbox-arrow left" type="button" aria-label="Previous image">&larr;</button>
     <img alt="">
     <button class="lightbox-arrow right" type="button" aria-label="Next image">&rarr;</button>
-    <p class="lightbox-caption"></p>
+    <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
   </div>
   <script>
     // lightbox: click any image; arrows step through its group (process or docs)
@@ -319,16 +320,34 @@
       lightboxCaption.textContent = group.length > 1 ? `${label || img.alt} (${index + 1} of ${group.length})` : "";
       lightbox.querySelectorAll(".lightbox-arrow").forEach(b => b.hidden = group.length < 2);
     };
+    const page = document.querySelector("main");
+    const closeButton = lightbox.querySelector(".lightbox-close");
+    let opener = null;
     const open = img => {
       group = img.dataset.group ? [...document.querySelectorAll(`img[data-group="${img.dataset.group}"]`)] : [img];
       show(group.indexOf(img));
+      opener = img;
       lightbox.hidden = false;
       lightbox.classList.add("open");
+      page.inert = true;          // keep focus and screen readers out of the page behind
+      closeButton.focus();
     };
     const closeLightbox = () => {
+      if (lightbox.hidden) return;
       lightbox.classList.remove("open");
       lightbox.hidden = true;
+      page.inert = false;
+      if (opener) opener.focus(); // return focus to the image that opened it
+      opener = null;
     };
+    // keep Tab inside the dialog's visible buttons
+    lightbox.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      const items = [...lightbox.querySelectorAll("button")].filter(b => !b.hidden);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
     document.querySelectorAll("img.zoom").forEach(image => {
       image.tabIndex = 0;
       image.addEventListener("click", () => open(image));
