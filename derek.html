@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalnia:wdth,wght@100..125,100..700&family=Science+Gothic:wdth,wght@50..200,100..900&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Inclusive+Sans:wght@300..700&family=BioRhyme:wdth,wght@100..125,200..800&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #111;
@@ -92,13 +93,30 @@
       .tag-grid { grid-template-columns: 1fr; }
       .intervention-frame { height: 70vh; min-height: 28rem; }
     }
+    /* title and pager set in the student's own typeface, scaled so x-heights match */
+    h1.face-title { font-style: normal; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.75rem); line-height: 1.08; }
+    h1.face-title span, .pager strong span { font-size: calc(1em * var(--xs, 1)); }
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #ddd;
+    }
+    .pager a { color: var(--ink); text-decoration: none; display: block; }
+    .pager a.next { text-align: right; }
+    .pager small { display: block; color: var(--quiet); font-size: .875rem; margin-bottom: .3rem; }
+    .pager strong { display: block; font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+    .pager a:hover strong, .pager a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    @media (max-width: 640px) { .pager { grid-template-columns: 1fr; } .pager a.next { text-align: left; } }
   </style>
 </head>
 <body>
   <main class="wrap">
     <a class="back" href="index.html">&larr; Back to all definitions</a>
     <header>
-      <h1>TrashTalk</h1>
+      <h1 class="face-title"><span style="font-family: 'Kalnia', Georgia, serif; --xs: 0.981;">TrashTalk</span></h1>
       <p class="names">Derek Immerman</p>
     </header>
 
@@ -141,6 +159,10 @@
       <p><a href="assets/derek-process.pdf" target="_blank" rel="noopener">Process</a></p>
       <p><a href="https://sofiehodara.github.io/derek-database/" target="_blank" rel="noopener">Play Time Database</a></p>
     </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="lucas.html" rel="prev"><small>&larr; Previous</small><strong><span style="font-family: 'Science Gothic', sans-serif; --xs: 1.010;">Play Room (Pinned)</span></strong></a>
+      <a class="next" href="arb.html" rel="next"><small>Next &rarr;</small><strong><span style="font-family: 'Fraunces', Georgia, serif; --xs: 1.048;">Arboretum</span> <span style="font-family: 'Inclusive Sans', sans-serif; --xs: 1.010;">Scavenger</span> <span style="font-family: 'BioRhyme', Georgia, serif; --xs: 1.072;">Hunt</span></strong></a>
+    </nav>
   </main>
 </body>
 </html>

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Bitter:wght@100..900&family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #111;
@@ -112,13 +113,30 @@
       .way-grid, .tag-grid { grid-template-columns: 1fr; }
       .intervention-frame { height: 70vh; min-height: 28rem; }
     }
+    /* title and pager set in the student's own typeface, scaled so x-heights match */
+    h1.face-title { font-style: normal; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.75rem); line-height: 1.08; }
+    h1.face-title span, .pager strong span { font-size: calc(1em * var(--xs, 1)); }
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #ddd;
+    }
+    .pager a { color: var(--ink); text-decoration: none; display: block; }
+    .pager a.next { text-align: right; }
+    .pager small { display: block; color: var(--quiet); font-size: .875rem; margin-bottom: .3rem; }
+    .pager strong { display: block; font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+    .pager a:hover strong, .pager a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    @media (max-width: 640px) { .pager { grid-template-columns: 1fr; } .pager a.next { text-align: left; } }
   </style>
 </head>
 <body>
   <main class="wrap">
     <a class="back" href="index.html">&larr; Back to all definitions</a>
     <header>
-      <h1>KABIZINE</h1>
+      <h1 class="face-title"><span style="font-family: 'Shantell Sans', sans-serif; --xs: 1.016;">KABIZINE</span></h1>
       <p class="names">Miles-Kabilito Magoola</p>
     </header>
 
@@ -184,6 +202,10 @@
       <p><a href="assets/MK/mk-process.pdf" target="_blank" rel="noopener">Process</a></p>
       <p><a href="https://theplayprophecy.framer.website/" target="_blank" rel="noopener">Play Time Database</a></p>
     </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="lydia.html" rel="prev"><small>&larr; Previous</small><strong><span style="font-family: 'Bitter', Georgia, serif; --xs: 0.962;">Discover Northeastern Sound</span></strong></a>
+      <a class="next" href="thomas.html" rel="next"><small>Next &rarr;</small><strong><span style="font-family: 'Sofia Sans', sans-serif; --xs: 1.035;">Nutrition Showdown</span></strong></a>
+    </nav>
   </main>
 </body>
 </html>
