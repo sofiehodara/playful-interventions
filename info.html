@@ -7,7 +7,7 @@
   <title>Info</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Bitter:wght@100..900&family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Shantell+Sans:wght@300..800&family=Inclusive+Sans:wght@300..700&family=Kalnia:wdth,wght@100..125,100..700&family=Newsreader:ital,opsz,wght@1,6..72,200..800&family=Petrona:wght@100..900&family=BioRhyme:wdth,wght@100..125,200..800&family=Science+Gothic:wdth,wght@50..200,100..900&family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Bitter:wght@100..900&family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Shantell+Sans:wght@300..800&family=Inclusive+Sans:wght@300..700&family=Kalnia:wdth,wght@100..125,100..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Petrona:wght@100..900&family=BioRhyme:wdth,wght@100..125,200..800&family=Science+Gothic:wdth,wght@50..200,100..900&family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #111;
@@ -28,11 +28,7 @@
       margin: 0 auto;
       padding: 2.5rem 0 6rem;
     }
-    header {
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--ink);
-      margin-bottom: 3rem;
-    }
+    header { margin-bottom: 2.5rem; }
     h1 {
       margin: 0;
       font-family: "Newsreader", Georgia, serif;
@@ -41,7 +37,7 @@
       font-size: clamp(2.6rem, 7vw, 4.5rem);
       line-height: 1.02;
     }
-    h2 { margin: 0 0 .75rem; font-size: 1.125rem; line-height: 1.55; }
+    h2 { margin: 0 0 .75rem; padding-top: .75rem; border-top: 1px solid #ddd; font-size: 1.125rem; line-height: 1.55; }
     section { margin: 0 0 3.5rem; }
     section > p { max-width: 42rem; margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
@@ -51,8 +47,9 @@
     .terms div { padding: .6rem 0; }
     .terms dt { font-weight: 700; }
     .terms dd { margin: .2rem 0 0; line-height: 1.5; }
-    .terms .ask { display: block; margin-top: .4rem; color: var(--quiet); }
-    .terms .group { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid #ddd; color: var(--quiet); font-size: .875rem; }
+    .terms .lens { color: var(--ink); }
+    .terms .ask { display: block; margin-top: .4rem; font-family: "Newsreader", Georgia, serif; font-size: 1.125rem; font-style: italic; }
+    .terms .group { margin-top: 1.5rem; color: var(--quiet); font-size: .875rem; }
     .terms .group:first-child { margin-top: 0; }
 
     .faces { margin: 0; padding: 0; list-style: none; }
@@ -87,33 +84,33 @@
 
     <section aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>Playful Interventions collects the work of ARTG 3400 Topics in Interaction Design Inquiry at Northeastern University, Fall 2026, taught by Sofie Hodara. Students studied play on and around campus, defined it in their own words and designed interventions to bring more of it to campus.</p>
+      <p>ARTG 3400 Topics in Interaction Design Inquiry: Playful Interventions is an upper level design course at Northeastern University (Boston, MA). Taught by Associate Teaching Professor <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a>, students studied play on and around campus, defined it in their own words and designed projects to bring play to campus.</p>
+    </section>
+
+    <section aria-labelledby="ai-title">
+      <h2 id="ai-title">AI Disclosure</h2>
+      <p>The website’s code was written with AI coding tools (Claude Code, GitHub Copilot) in VS Code. AI helped with processing some of the imagery and videos on this site in order to make them web-friendly. During the course, students were allowed to use AI tools in their own process or final interventions. This usage was paired with discussions about the tell-tale signs of AI, what it “feels” like to be a designer, and if humans can collaborate with machines.</p>
     </section>
 
     <section aria-labelledby="terms-title">
       <h2 id="terms-title">Course Terms</h2>
       <dl class="terms">
         <div class="group">Types of Play</div>
-        <div><dt>Playful UX</dt><dd>When the functional goal of a product, interface, or experience stays exactly the same, but delight is added on top of it — play doesn’t change what the thing does, it changes how it feels to the user.<span class="ask">We can ask: What difference do these moments of joy (e.g., balloons alongside the “Happy Birthday” effect) really make?</span></dd></div>
-        <div><dt>Play for Impact</dt><dd>Play for Impact is found in interfaces or interactive experiences that use play’s voluntary, immersive qualities in service of a specific goal. Designers can borrow play’s power to absorb a person and direct that engagement toward a specific behavior they want to see happen.<span class="ask">This raises an open question: when does a playful nudge (an enjoyable interaction) start being manipulation?</span></dd></div>
-        <div><dt>Design for Play</dt><dd>Design for Play is the design of interactive experiences with no goal, no task to be done — they exist purely for open-ended engagement, exploration, and experimentation. They can foreground humor, reflection, or joy. There is nothing specific to accomplish, except the experience itself.<span class="ask">We can ask: who is truly playing — the designer, the player, or both? And does it really matter?</span></dd></div>
+        <div><dt>Playful UX</dt><dd class="lens">When the functional goal of a product, interface, or experience stays exactly the same, but delight is added on top of it — play doesn’t change what the thing does, it changes how it feels to the user.<span class="ask">We can ask: What difference do these moments of joy (e.g., balloons alongside the “Happy Birthday” effect) really make?</span></dd></div>
+        <div><dt>Play for Impact</dt><dd class="lens">Play for Impact is found in interfaces or interactive experiences that use play’s voluntary, immersive qualities in service of a specific goal. Designers can borrow play’s power to absorb a person and direct that engagement toward a specific behavior they want to see happen.<span class="ask">This raises an open question: when does a playful nudge (an enjoyable interaction) start being manipulation?</span></dd></div>
+        <div><dt>Design for Play</dt><dd class="lens">Design for Play is the design of interactive experiences with no goal, no task to be done — they exist purely for open-ended engagement, exploration, and experimentation. They can foreground humor, reflection, or joy. There is nothing specific to accomplish, except the experience itself.<span class="ask">We can ask: who is truly playing — the designer, the player, or both? And does it really matter?</span></dd></div>
 
-        <div class="group">Project details</div>
-        <div><dt>Domain</dt><dd>What the play serves: education, entertainment or creative expression.</dd></div>
+        <div class="group">Play details</div>
+        <div><dt>Domain</dt><dd>Whether the play act is in service of education, entertainment, or creativity.</dd></div>
         <div><dt>Group</dt><dd>Whether people play alone (individual), together (communal) or either way (mixed).</dd></div>
         <div><dt>Mode</dt><dd>Whether the play engages the body (physical), the mind (intellectual) or both (mixed).</dd></div>
         <div><dt>Medium</dt><dd>Whether the play happens on a screen (digital), in the physical world (analog) or across both (mixed).</dd></div>
       </dl>
     </section>
 
-    <section aria-labelledby="ai-title">
-      <h2 id="ai-title">AI Disclosure</h2>
-      <p>The website’s code was written with AI coding tools (Claude Code, GitHub Copilot), and AI helped edit some project descriptions. AI tools were also used to crop, resize and compress the photos, process images and videos on this site. Some students also used AI tools in their own process or final interventions.</p>
-    </section>
-
     <section aria-labelledby="type-title">
       <h2 id="type-title">Typefaces</h2>
-      <p>Each definition of play on the homepage is set in its own typeface, chosen to match its voice. Definitions that use explore, exploring, exploration or exploratory are set in serif typefaces; all others are set in sans serif. Every typeface is open source and served by Google Fonts. Each definition is scaled so their lowercase letters share the same height, and hovering over or focusing on a definition sets one of its words in motion using the typeface’s variable axes.</p>
+      <p>Each definition of play on the homepage is set in its own typeface. Definitions that use explo- (explore, exploring, exploration or exploratory) are set in serif typefaces; all others are set in sans serif. Every typeface is open source and served by Google Fonts. Typefaces were scaled so that x-heights match, and hovering over or focusing on a definition sets one of its words in motion.</p>
       <ul class="faces">
         <li class="face">
           <div>
@@ -236,7 +233,6 @@
           </div>
         </li>
       </ul>
-      <p style="margin-top: 1.5rem;">Names, notes and project pages are set in DM Sans by Colophon Foundry. Titles are set in Newsreader by Production Type.</p>
     </section>
 
     <section aria-labelledby="colophon-title">
