@@ -152,14 +152,14 @@
   .fx-blur.on .w { --inf: 100; --wg: 320; animation: loosen 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -90ms); }
   @keyframes loosen { 0%, 100% { --bn: -70; } 50% { --bn: 70; } }
 
-  /* Thomas, Sofia Sans (weight 1-1000): letters flash from hairline to black */
+  /* Thomas, Sofia Sans (weight 1-1000): letters spark heavy, dim to light, then settle after three sparks */
   @keyframes spark {
     0%, 100% { opacity: 1; --wg: 400; }
-    8%  { opacity: 1; --wg: 1000; }
-    35% { opacity: .15; --wg: 1; }
-    60% { opacity: 1; --wg: 400; }
+    12% { opacity: 1; --wg: 900; }
+    45% { opacity: .5; --wg: 150; }
+    75% { opacity: 1; --wg: 400; }
   }
-  .on .sig-spark .l { animation: spark var(--d) ease-out var(--del) infinite; }
+  .on .sig-spark .l { animation: spark var(--d) ease-in-out var(--del) 3; }
 
   /* Thomas, swept: a gust lifts each letter in turn, heavy at the top of the lift */
   .sig-swept .l { display: inline-block; }
@@ -212,7 +212,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .on .w, .on .sig .l { animation: none !important; }
+    .w, .sig, .sig .l { animation: none !important; transition: none !important; }
   }
 
   @media (max-width: 640px) {
@@ -336,7 +336,7 @@ function splitLetters(span) {
     const l = document.createElement("span");
     l.className = "l"; l.textContent = c; l.dataset.c = c;
     l.style.setProperty("--j", j);
-    l.style.setProperty("--d", (0.95 + Math.random() * 1.4).toFixed(2) + "s");
+    l.style.setProperty("--d", (3 + Math.random() * 2).toFixed(2) + "s");
     l.style.setProperty("--del", (Math.random() * 0.6).toFixed(2) + "s");
     vis.append(l);
   });
@@ -359,7 +359,9 @@ function soften(p, on) {
   softRaf = requestAnimationFrame(step);
 }
 
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function activate(a, state) {
+  if (reduceMotion.matches) state = false;
   a.classList.toggle("on", state);
   if (a.dataset.fx === "blur") soften(a.querySelector(".def"), state);
 }
