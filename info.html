@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="About Playful Interventions: course terms, the typefaces behind each definition of play, and how AI was used.">
   <title>Info</title>
@@ -10,10 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Bitter:wght@100..900&family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Shantell+Sans:wght@300..800&family=Inclusive+Sans:wght@300..700&family=Kalnia:wdth,wght@100..125,100..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Petrona:wght@100..900&family=BioRhyme:wdth,wght@100..125,200..800&family=Science+Gothic:wdth,wght@50..200,100..900&family=Sofia+Sans:wght@1..1000&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111;
+      --ink: #000;
       --paper: #fff;
-      --quiet: #676767;
+      --rule: #ddd;
+      --line: #b9b9b9;
+      --faint: #aaa;
+      --wash: #eee;
+      color-scheme: light;
+      --quiet: #6b6b6b;
       --ui: "DM Sans", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #fff; --paper: #000; --quiet: #9a9a9a; --rule: #333; --line: #555; --faint: #6b6b6b; --wash: #1a1a1a; color-scheme: dark; }
     }
     * { box-sizing: border-box; }
     body {
@@ -37,7 +46,7 @@
       font-size: clamp(2.6rem, 7vw, 4.5rem);
       line-height: 1.02;
     }
-    h2 { margin: 0 0 .75rem; padding-top: .75rem; border-top: 1px solid #ddd; font-size: 1.125rem; line-height: 1.55; }
+    h2 { margin: 0 0 .75rem; padding-top: .75rem; border-top: 1px solid var(--rule); font-size: 1.125rem; line-height: 1.55; }
     section { margin: 0 0 3.5rem; }
     section > p { max-width: 42rem; margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
@@ -58,9 +67,9 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
       gap: 1.25rem;
       padding: 1.5rem 0;
-      border-top: 1px solid #ddd;
+      border-top: 1px solid var(--rule);
     }
-    .face:last-child { border-bottom: 1px solid #ddd; }
+    .face:last-child { border-bottom: 1px solid var(--rule); }
     .specimen { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; margin: 0 0 .35rem; }
     .face-name { margin: 0; font-weight: 700; }
     .face-by { margin: .15rem 0 0; color: var(--quiet); font-size: .875rem; line-height: 1.45; }
@@ -144,7 +153,7 @@
           </div>
           <div>
             <p class="student">Annika Kim</p>
-            <p class="note">Space opens around “alone,” “engage” and “activities” as they thin to a hairline and grow tall.</p>
+            <p class="note">Space opens around “engage” and “activities” as they thin to a hairline and grow tall.</p>
             <p class="meta">Serif · on Google Fonts since 2016 · animates weight</p>
           </div>
         </li>
@@ -180,7 +189,7 @@
           </div>
           <div>
             <p class="student">Zixiu Zhong</p>
-            <p class="note">“Challenge” and “satisfaction” stretch thin and tall as the spacing tightens; “frustrating” jolts heavy and tilts side to side.</p>
+            <p class="note">“Challenge” and “satisfaction” strain from regular to black as the spacing tightens; “frustrating” jolts heavy and tilts side to side.</p>
             <p class="meta">Serif · on Google Fonts since 2020 · animates weight</p>
           </div>
         </li>

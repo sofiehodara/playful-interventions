@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Campus Playground Scans</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,10 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Sofia+Sans:wght@1..1000&family=Petrona:wght@100..900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111;
+      --ink: #000;
       --paper: #fff;
-      --quiet: #676767;
+      --rule: #ddd;
+      --line: #b9b9b9;
+      --faint: #aaa;
+      --wash: #eee;
+      color-scheme: light;
+      --quiet: #6b6b6b;
       --ui: "DM Sans", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #fff; --paper: #000; --quiet: #9a9a9a; --rule: #333; --line: #555; --faint: #6b6b6b; --wash: #1a1a1a; color-scheme: dark; }
     }
     * { box-sizing: border-box; }
     body {
@@ -70,9 +79,9 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border: 1px solid #ddd;
+      border: 1px solid var(--rule);
       border-radius: .5rem;
-      background: #f4f4f4;
+      background: var(--wash);
     }
     .site-preview img {
       display: block;
@@ -105,7 +114,7 @@
       cursor: zoom-in;
     }
     .process-grid img:nth-child(-n + 4) {
-      border: 1px solid #ddd;
+      border: 1px solid var(--rule);
       border-radius: 0;
       background: transparent;
     }
@@ -153,13 +162,13 @@
       justify-content: space-between;
       gap: 1rem;
       padding-bottom: .75rem;
-      border-bottom: 1px solid #b9b9b9;
+      border-bottom: 1px solid var(--line);
     }
     .tag dt { color: var(--quiet); }
     .tag dd { margin: 0; font-weight: 700; text-align: right; }
     .tag-options { display: inline; }
     .tag-options .selected { color: var(--ink); font-weight: 700; }
-    .tag-options .other { color: #aaa; font-weight: 400; }
+    .tag-options .other { color: var(--faint); font-weight: 400; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .links a {
       color: inherit;
@@ -185,7 +194,7 @@
       gap: 1.5rem;
       margin-top: 4rem;
       padding-top: 1.25rem;
-      border-top: 1px solid #ddd;
+      border-top: 1px solid var(--rule);
     }
     .pager a { color: var(--ink); text-decoration: none; display: block; }
     .pager a.next { text-align: right; }

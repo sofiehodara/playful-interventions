@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Arboretum Scavenger Hunt, a design-for-play intervention by Michelle Nikolaev, Robiya Sahibnazarova and Annika Kim.">
   <title>Arboretum Scavenger Hunt</title>
@@ -11,11 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Inclusive+Sans:wght@300..700&family=BioRhyme:wdth,wght@100..125,200..800&family=Kalnia:wdth,wght@100..125,100..700&family=Bitter:wght@100..900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111;
+      --ink: #000;
       --paper: #fff;
-      --quiet: #676767;
-      --leaf: #2a4633;
-      --ui: "DM Sans", system-ui, sans-serif;
+      --rule: #ddd;
+      --line: #b9b9b9;
+      --faint: #aaa;
+      --wash: #eee;
+      color-scheme: light;
+      --quiet: #6b6b6b;
+            --ui: "DM Sans", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #fff; --paper: #000; --quiet: #9a9a9a; --rule: #333; --line: #555; --faint: #6b6b6b; --wash: #1a1a1a; color-scheme: dark; }
     }
     * { box-sizing: border-box; }
     body {
@@ -101,7 +109,7 @@
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      border: 1px solid #ddd;
+      border: 1px solid var(--rule);
       cursor: zoom-in;
     }
 
@@ -162,12 +170,12 @@
       justify-content: space-between;
       gap: 1rem;
       padding-bottom: .75rem;
-      border-bottom: 1px solid #b9b9b9;
+      border-bottom: 1px solid var(--line);
     }
     .tag dt { color: var(--quiet); }
     .tag dd { margin: 0; font-weight: 700; text-align: right; }
     .tag-options .selected { color: var(--ink); font-weight: 700; }
-    .tag-options .other { color: #aaa; font-weight: 400; }
+    .tag-options .other { color: var(--faint); font-weight: 400; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     .links a {
@@ -194,7 +202,7 @@
       gap: 1.5rem;
       margin-top: 4rem;
       padding-top: 1.25rem;
-      border-top: 1px solid #ddd;
+      border-top: 1px solid var(--rule);
     }
     .pager a { color: var(--ink); text-decoration: none; display: block; }
     .pager a.next { text-align: right; }
@@ -294,7 +302,7 @@
         </div>
         <div class="tag">
           <dt>Group</dt>
-          <dd class="tag-options"><span class="sr-only">Individual</span><span aria-hidden="true"><span class="selected">Individual</span><span class="other"> / Communal / Mixed</span></span></dd>
+          <dd class="tag-options"><span class="sr-only">Mixed</span><span aria-hidden="true"><span class="other">Individual / Communal / </span><span class="selected">Mixed</span></span></dd>
         </div>
         <div class="tag">
           <dt>Mode</dt>

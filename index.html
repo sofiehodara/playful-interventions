@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Playful Interventions</title>
 <meta name="description" content="Ten definitions of play at Northeastern University by students in ARTG 3400 Playful Interventions, Fall 2026, each set in its own typeface.">
@@ -70,7 +71,7 @@
     margin: 0 0 1rem;
   }
   .course { margin: 0 0 1.25rem; font-size: .875rem; color: var(--ink); }
-  .course a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .course a, .intro a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .intro { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
   button {
     font: inherit; font-size: .875rem; cursor: pointer; padding: .3rem .8rem; border-radius: 999px;
@@ -187,19 +188,17 @@
   .on .sig-positive { --wg: 900; --so: 100; --wk: 1; }
   .sig-positive .l { display: inline-block; }
   .on .sig-positive .l { animation: bubble 2.6s ease-in-out infinite; animation-delay: var(--del); }
-  /* bubble letters: each feeling fills with her emotion color, outlined in black */
+  /* bubble letters: each feeling fills with her emotion color */
   .sig-positive .l { transition: color 500ms ease; transition-delay: calc(var(--k, 0) * 140ms); }
   .on .sig-positive .l {
     color: var(--emo, var(--ink));
-    -webkit-text-stroke: .06em #000;
-    paint-order: stroke fill;
   }
   @keyframes hue { from { --h: 0; } to { --h: 360; } }
   @keyframes bubble { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-.14em) scale(1.14); } }
 
-  /* Zixiu, Petrona: the words stretch thin and tall and the tracking tightens; letterforms stay as drawn */
-  .sig-squeeze { transition: letter-spacing 900ms cubic-bezier(.65,0,.25,1), transform 900ms cubic-bezier(.3,1.3,.5,1); }
-  .on .sig-squeeze { letter-spacing: -.08em; transform: scale(.8, 1.4); margin: 0; }
+  /* Zixiu, Petrona weight: the words strain from hairline to black as the tracking tightens, then hold */
+  .sig-squeeze { transition: --wg 1400ms cubic-bezier(.65,0,.25,1), letter-spacing 1400ms cubic-bezier(.65,0,.25,1); }
+  .on .sig-squeeze { --wg: 900; letter-spacing: -.02em; }
 
   /* Zixiu, frustrating (Petrona weight): letters clench heavy and twitch, then relax and fade, the way frustration is remembered */
   .sig-frustrating .l { display: inline-block; }
@@ -230,7 +229,8 @@
     <h1>Playful Interventions</h1>
     <p class="course">Northeastern University, Fall 2026<br>ARTG 3400 Topics in Interaction Design Inquiry<br>Instructor: <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a></p>
     <p class="intro">This course asked three questions: What is play? Do Northeastern students do it? And can we design interfaces that encourage it?</p>
-    <p class="intro">To find out, students collected more than 40 observations of play on and beyond campus. After careful analysis of the observations, each student wrote their own definition of play, visualized the observations in a Play Time Database, and designed a final intervention to bring more play to campus.</p>
+    <p class="intro">To find out, students collected more than 40 observations of play on and beyond campus. After analyzing the observations, each student wrote their own definition of play, visualized the observations in a Play Time Database, and designed a final intervention to bring more play to campus.</p>
+    <p class="intro">See student definitions, data visualizations, and final projects below. See our <a href="info.html">info page</a> to learn more about course terms and our design process.</p>
     <p class="links"><a href="https://docs.google.com/document/d/1C_s2YVcChuvmnbVyRf2NaD95oPb1_jB-Sc3mrsyxMSY/edit?tab=t.0#heading=h.e8789kncnlac" target="_blank" rel="noopener" aria-label="Course syllabus (opens in a new tab)">Course syllabus</a> <a href="info.html">Info</a></p>
   </header>
 
