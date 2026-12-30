@@ -62,6 +62,8 @@
     .terms .group:first-child { margin-top: 0; }
 
     .faces { margin: 0; padding: 0; list-style: none; }
+    .face { scroll-margin-top: 1.5rem; }
+    .face:target .face-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
     .face {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -93,7 +95,7 @@
 
     <section aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>ARTG 3400 Topics in Interaction Design Inquiry: Playful Interventions is an upper level design course at Northeastern University (Boston, MA). Taught by Associate Teaching Professor <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a>, students studied play on and around campus, defined it in their own words and designed projects to bring play to campus.</p>
+      <p>ARTG 3400 Topics in Interaction Design Inquiry: Playful Interventions is an upper level design course at Northeastern University (Boston, MA). Taught by Associate Teaching Professor <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a>, students studied play on and around campus and designed physical or digital interventions to bring more play to their peers.</p>
     </section>
 
 
@@ -121,7 +123,7 @@
       <h2 id="type-title">Typefaces</h2>
       <p>Each definition of play on the homepage is set in its own typeface. Definitions that use explo- (explore, exploring, exploration or exploratory) are set in serif typefaces; all others are set in sans serif. Each definition has a typographic animation on hover (or center scroll for mobile) that highlights the student’s unique take on play. Each typeface is open source and is served by Google Fonts. Animations won’t play on devices with reduced motion turned on.</p>
       <ul class="faces">
-        <li class="face">
+        <li class="face" id="science-gothic">
           <div>
             <p class="specimen" style="font-family: 'Science Gothic'; font-weight: 600; font-stretch: 130%;">play</p>
             <p class="student">Lucas Balfanz</p>
@@ -133,7 +135,7 @@
             <p class="meta face-links">Sans serif · <a href="https://fonts.google.com/specimen/Science+Gothic/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://github.com/googlefonts/science-gothic" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="kalnia">
           <div>
             <p class="specimen" style="font-family: Kalnia;">play</p>
             <p class="student">Derek Immerman</p>
@@ -145,7 +147,7 @@
             <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Kalnia/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.fridamedrano.com/kalniaglaze" target="_blank" rel="noopener">Frida Medrano</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="biorhyme">
           <div>
             <p class="specimen" style="font-family: BioRhyme; font-weight: 500;">play</p>
             <p class="student">Annika Kim</p>
@@ -157,7 +159,7 @@
             <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/BioRhyme/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.aoifemooney.org/biorhyme" target="_blank" rel="noopener">Aoife Mooney</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="bitter">
           <div>
             <p class="specimen" style="font-family: Bitter;">play</p>
             <p class="student">Lydia Lutake</p>
@@ -169,7 +171,7 @@
             <p class="meta">Serif · on Google Fonts since 2011 · animates weight</p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="fraunces">
           <div>
             <p class="specimen" style="font-family: Fraunces; font-weight: 700; font-variation-settings: 'SOFT' 100, 'WONK' 1;">play</p>
             <p class="student">Michelle Nikolaev</p>
@@ -181,7 +183,7 @@
             <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Fraunces/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://undercase.xyz/fonts/fraunces" target="_blank" rel="noopener">Undercase Type</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="petrona">
           <div>
             <p class="specimen" style="font-family: Petrona;">play</p>
             <p class="student">Zixiu Zhong</p>
@@ -193,7 +195,7 @@
             <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Petrona/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://glyph.co/work/petrona" target="_blank" rel="noopener">Glyph Co.</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="shantell-sans">
           <div>
             <p class="specimen" style="font-family: 'Shantell Sans'; font-weight: 500;">play</p>
             <p class="student">Miles-Kabilito Magoola</p>
@@ -205,7 +207,7 @@
             <p class="meta face-links">Sans serif (handwritten) · <a href="https://fonts.google.com/specimen/Shantell+Sans/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://m3.material.io/blog/shantell-martin-variable-font" target="_blank" rel="noopener">The Story of Shantell Sans</a> · <a href="https://shantellmartin.art/" target="_blank" rel="noopener">Shantell Martin</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="sofia-sans">
           <div>
             <p class="specimen" style="font-family: 'Sofia Sans'; font-weight: 700;">play</p>
             <p class="student">Thomas Malvar</p>
@@ -217,7 +219,7 @@
             <p class="meta">Sans serif · on Google Fonts since 2021 · animates weight, from 1 to 1000</p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="inclusive-sans">
           <div>
             <p class="specimen" style="font-family: 'Inclusive Sans'; letter-spacing: .12em;">play</p>
             <p class="student">Robiya Sahibnazarova</p>
@@ -229,7 +231,7 @@
             <p class="meta face-links">Sans serif · <a href="https://fonts.google.com/specimen/Inclusive+Sans/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.oliviaking.com/inclusivesans/feature" target="_blank" rel="noopener">Olivia King</a></p>
           </div>
         </li>
-        <li class="face">
+        <li class="face" id="atkinson-hyperlegible-next">
           <div>
             <p class="specimen" style="font-family: 'Atkinson Hyperlegible Next'; font-weight: 300;">play</p>
             <p class="student">Harini Mandalapu</p>

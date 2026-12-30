@@ -71,7 +71,7 @@
     margin: 0 0 1rem;
   }
   .course { margin: 0 0 1.25rem; font-size: .875rem; color: var(--ink); }
-  .course a, .intro a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .course a, .intro a, .why a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .intro { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.55; }
   button {
     font: inherit; font-size: .875rem; cursor: pointer; padding: .3rem .8rem; border-radius: 999px;
@@ -261,12 +261,12 @@ const STUDENTS = {
   "Annika Kim":           ["alone",       null,                         "BioRhyme", '"BioRhyme", Rockwell, Georgia, serif', "Aoife Mooney"],
   "Lydia Lutake":         ["rewarding",   /^rewarding/,                 "Bitter", '"Bitter", Georgia, serif', "Sol Matas"],
   "Michelle Nikolaev":    ["positive",    /^(joy|delight|contentment|curiosity|humor|focus|wonder)\b/i, "Fraunces", '"Fraunces", Georgia, serif', "Phaedra Charles and Flavia Zimbardi (Undercase Type)"],
-  "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co)"],
-  "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney, Vassil Kateliev and Brandon Buerkle"],
-  "Miles-Kabilito Magoola": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin with Arrow Type and Anya Danilova"],
+  "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co.)"],
+  "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney (Font Detective)"],
+  "Miles-Kabilito Magoola": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin and Stephen Nixon (Arrow Type)"],
   "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Ani Petrova and Botio Nikoltchev (Lettersoup)"],
   "Robiya Sahibnazarova": ["gaps",        /^gaps/,                      "Inclusive Sans", '"Inclusive Sans", "Helvetica Neue", Arial, sans-serif', "Olivia King"],
-  "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Braille Institute with Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden"]
+  "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Applied Design Works for the Braille Institute"]
 };
 // each student's Play Time Database
 const DB = {
@@ -342,7 +342,7 @@ const softBlur = document.getElementById("softBlur");
 let softV = 0, softRaf = 0;
 function soften(p, on) {
   cancelAnimationFrame(softRaf);
-  const start = softV, end = on ? 1 : 0, t0 = performance.now(), D = 700;
+  const start = softV, end = on ? 0.6 : 0, t0 = performance.now(), D = 700;
   const step = now => {
     const k = Math.min(1, (now - t0) / D);
     const ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -423,10 +423,10 @@ entries.forEach(e => {
 
   const why = document.createElement("p");
   why.className = "why";
-  let txt = `Set in ${face} by ${by}.`;
-  if (type === "positive") txt += " Feeling colors from her Play Time Database.";
-  if (e.note) txt += " " + e.note;
-  why.textContent = txt;
+  const faceLink = document.createElement("a");
+  faceLink.href = "info.html#" + face.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  faceLink.textContent = face;
+  why.append("Set in ", faceLink, ` by ${by}.` + (e.note ? " " + e.note : ""));
 
   a.append(who, p);
   a.append(why);
