@@ -218,6 +218,16 @@
     .intro { font-size: 1.05rem; }
     .def { max-width: 100%; }
   }
+
+  .gallery { margin-top: 3.5rem; }
+  .gallery h2 { max-width: var(--measure); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .gallery h2 {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 200;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; letter-spacing: -.005em; margin: 0 0 1.25rem;
+  }
+  .gallery-grid { columns: 3; column-gap: .5rem; }
+  .gallery img { display: block; width: 100%; height: auto; margin: 0 0 .5rem; break-inside: avoid; }
+  @media (max-width: 640px) { .gallery-grid { columns: 2; } }
 </style>
 </head>
 <body>
@@ -235,6 +245,34 @@
   <footer class="foot">
     <p>Definitions that use explore, exploring, exploration or exploratory are set in serif typefaces. All others are set in sans serif. Names and notes are set in DM Sans by Colophon Foundry; the title in Newsreader by Production Type.</p>
   </footer>
+  <section class="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">The class</h2>
+    <div class="gallery-grid">
+      <img src="assets/gallery/jump-rope.jpg" width="1200" height="675" loading="lazy" alt="A student leaps high over a jump rope while two others turn it above chalk circles.">
+      <img src="assets/gallery/play-room-demo.jpg" width="1200" height="900" loading="lazy" alt="A student demonstrates an interactive world map on a laptop as classmates watch.">
+      <img src="assets/gallery/chalk-path.jpg" width="900" height="1600" loading="lazy" alt="A student walks toward a path of chalk handprints, footprints and arrows.">
+      <img src="assets/gallery/yarn-grid-room.jpg" width="1200" height="1600" loading="lazy" alt="Students build prototypes beside a large game grid laid out in orange yarn.">
+      <img src="assets/gallery/nutrition-title.jpg" width="1200" height="900" loading="lazy" alt="A student presents the Nutrition Showdown title slide, with a cartoon cookie facing off against fries.">
+      <img src="assets/gallery/chalk-circles.jpg" width="1200" height="900" loading="lazy" alt="Two students draw chalk circles on the pavement to set up a game.">
+      <img src="assets/gallery/arboretum-design-system.jpg" width="1200" height="900" loading="lazy" alt="A student explains the design system for the Arboretum project over printed boards.">
+      <img src="assets/gallery/blindfold-game.jpg" width="1200" height="1600" loading="lazy" alt="A student wearing a paper mask sits beside a yarn game grid, thinking about a next move.">
+      <img src="assets/gallery/ink-tank.jpg" width="1200" height="900" loading="lazy" alt="A smiling student presents three versions of an ink tank design.">
+      <img src="assets/gallery/paper-planes-laughing.jpg" width="1200" height="675" loading="lazy" alt="Two students laugh while testing a paper airplane game.">
+      <img src="assets/gallery/sound-map.jpg" width="1200" height="900" loading="lazy" alt="A student presents an audio map of campus with a sound recording panel open.">
+      <img src="assets/gallery/printed-process.jpg" width="1200" height="900" loading="lazy" alt="A student points to printed sketches and color studies.">
+      <img src="assets/gallery/become-the-tree.jpg" width="1200" height="1600" loading="lazy" alt="Two students study a chalk game on the pavement titled Become the Tree.">
+      <img src="assets/gallery/kabizine.jpg" width="1200" height="900" loading="lazy" alt="A student presents the Studio Kabilito website with illustrated characters.">
+      <img src="assets/gallery/arboretum-walk.jpg" width="1200" height="1600" loading="lazy" alt="Students walk across the grass looking for a tree during a scavenger hunt test.">
+      <img src="assets/gallery/yarn-grid-build.jpg" width="1200" height="900" loading="lazy" alt="Students cut and assemble materials around a long table next to the yarn grid.">
+      <img src="assets/gallery/nutrition-versions.jpg" width="1200" height="900" loading="lazy" alt="A student compares the first and current versions of the Nutrition Showdown screens.">
+      <img src="assets/gallery/paper-plane-throw.jpg" width="1200" height="675" loading="lazy" alt="A student throws a paper airplane as two classmates take part in the game.">
+      <img src="assets/gallery/play-is.jpg" width="1200" height="900" loading="lazy" alt="A student presents a slide titled Play is, listing five parts of a definition.">
+      <img src="assets/gallery/laptop-critique.jpg" width="1200" height="900" loading="lazy" alt="A student explains a project while two classmates listen beside a table of printed work.">
+      <img src="assets/gallery/bin-observations.jpg" width="1200" height="900" loading="lazy" alt="A student presents photos of campus recycling, trash and compost bins.">
+      <img src="assets/gallery/arboretum-presentation.jpg" width="1200" height="900" loading="lazy" alt="Three students present printed boards for their Arboretum scavenger hunt.">
+    </div>
+    <img class="wide" src="assets/gallery/class-portrait.jpg" width="1200" height="900" loading="lazy" alt="The class posing with a jump rope in front of the mural.">
+  </section>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <filter id="soft" x="-2%" y="-5%" width="104%" height="110%">
       <feGaussianBlur id="softBlur" in="SourceGraphic" stdDeviation="0"/>
