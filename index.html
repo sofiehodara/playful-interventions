@@ -39,7 +39,6 @@
   @property --so { syntax: "<number>"; inherits: true; initial-value: 0; }
   @property --op { syntax: "<number>"; inherits: true; initial-value: 20; }
   @property --h  { syntax: "<number>"; inherits: true; initial-value: 0; }
-  @property --wb { syntax: "<number>"; inherits: true; initial-value: 100; }
   @property --inf { syntax: "<number>"; inherits: true; initial-value: 0; }
   @property --bn  { syntax: "<number>"; inherits: true; initial-value: 0; }
 
@@ -136,18 +135,9 @@
   .sig-alone { transition: margin 900ms cubic-bezier(.65,0,.25,1), --wg 900ms ease, transform 900ms cubic-bezier(.65,0,.25,1); }
   .on .sig-alone { margin: 0 1.6em; --wg: 200; transform: scale(1.4); }
 
-  /* Lydia, Bitter (weight 100-900): thin DM Sans hands off to Bitter, which grows from hairline to heavy slab serifs */
-  .sig-rewarding .l { display: inline-block; position: relative; color: transparent; --wg: 900; --wb: 100; transition: --wb 1200ms cubic-bezier(.65,0,.25,1) calc(var(--j) * 90ms + 250ms); }
-  .on .sig-rewarding .l { --wb: 900; }
-  .sig-rewarding .l::before, .sig-rewarding .l::after {
-    content: attr(data-c); position: absolute; inset: 0; text-align: center; color: var(--ink);
-    transition-duration: 900ms; transition-timing-function: cubic-bezier(.65,0,.25,1);
-    transition-delay: calc(var(--j) * 90ms);
-  }
-  .sig-rewarding .l::before { font-family: var(--ui); font-variation-settings: "wght" 100; transition-property: opacity; }
-  .sig-rewarding .l::after { font-variation-settings: "wght" var(--wb); clip-path: inset(100% 0 0 0); transition-property: clip-path; }
-  .on .sig-rewarding .l::before { opacity: 0; }
-  .on .sig-rewarding .l::after { clip-path: inset(0 0 0 0); }
+  /* Lydia, Bitter (weight 100-900): "rewarding" rests as a Bitter hairline and grows, letter by letter, into heavy slab serifs */
+  .sig-rewarding .l { display: inline-block; --wg: 100; transition: --wg 1200ms cubic-bezier(.65,0,.25,1) calc(var(--j) * 90ms); }
+  .on .sig-rewarding .l { --wg: 900; }
 
   /* Miles-Kabilito, Shantell Sans (informality, bounce, weight): softens (filter in JS) and loosens into handwriting */
   .fx-blur .w { transition: --inf 900ms ease, --wg 900ms ease; }
@@ -434,7 +424,6 @@ entries.forEach(e => {
   const why = document.createElement("p");
   why.className = "why";
   let txt = `Set in ${face} by ${by}.`;
-  if (type === "rewarding") txt += " “Rewarding” begins in DM Sans by Colophon Foundry.";
   if (type === "positive") txt += " Feeling colors from her Play Time Database.";
   if (e.note) txt += " " + e.note;
   why.textContent = txt;
