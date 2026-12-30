@@ -89,6 +89,8 @@
   .links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
   .links a:hover { text-decoration-thickness: 2px; }
   .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .entry-links { margin: -.3rem 0 .9rem; gap: .4rem 1.25rem; }
+  .entry-links .arrow { display: inline-block; margin-left: .3em; text-decoration: none; }
   .links + .why { margin-top: .4rem; }
   .def { margin: 0; font-optical-sizing: auto; }
   /* one size for every definition; --xs evens out the x-heights between typefaces */
@@ -225,7 +227,7 @@
     <p class="course">Northeastern University, Fall 2026<br>ARTG 3400 Topics in Interaction Design Inquiry</p>
     <p class="intro">This course asked three questions: What is play? Do Northeastern students do it? And can we design interfaces that encourage it?</p>
     <p class="intro">To find out, students collected more than 40 observations of play on and beyond campus. After analyzing the observations, each student wrote their own definition of play, visualized the observations in a Play Time Database, and designed a final intervention to bring more play to campus.</p>
-    <p class="intro">See student definitions, data visualizations, and final projects below. Learn more about course projects, course terms, AI usage, and the typefaces used in this site on our <a href="info.html">info page</a>.</p>
+    <p class="intro">See student databases, final interventions, and definitions below. Learn more about course projects, course terms, AI usage, and the typefaces used in this site on our <a href="info.html">info page</a>.</p>
     <p class="links"><a href="https://docs.google.com/document/d/1C_s2YVcChuvmnbVyRf2NaD95oPb1_jB-Sc3mrsyxMSY/edit?tab=t.0#heading=h.e8789kncnlac" target="_blank" rel="noopener" aria-label="Course syllabus (opens in a new tab)">Course syllabus</a> <a href="info.html">Info</a> <a href="https://sofie.space" target="_blank" rel="noopener" aria-label="Sofie Hodara (opens in a new tab)">Sofie Hodara</a></p>
   </header>
 
@@ -264,7 +266,7 @@ const STUDENTS = {
   "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co.)"],
   "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney (Font Detective)"],
   "Miles-Kabilito Magoola": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin and Stephen Nixon (Arrow Type)"],
-  "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Ani Petrova and Botio Nikoltchev (Lettersoup)"],
+  "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Botio Nikoltchev (Lettersoup)"],
   "Robiya Sahibnazarova": ["gaps",        /^gaps/,                      "Inclusive Sans", '"Inclusive Sans", "Helvetica Neue", Arial, sans-serif', "Olivia King"],
   "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Applied Design Works for the Braille Institute"]
 };
@@ -395,11 +397,14 @@ entries.forEach(e => {
   });
 
   const links = document.createElement("p");
-  links.className = "links";
+  links.className = "links entry-links";
   const makeLink = (label, url, aria) => {
     const link = document.createElement("a");
     link.href = url;
     link.textContent = label;
+    const arrow = document.createElement("span");
+    arrow.className = "arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+    link.append(arrow);
     // only other sites open in a new tab; our own student pages stay in this one
     const external = /^https?:\/\//.test(url);
     if (external) { link.target = "_blank"; link.rel = "noopener"; }
@@ -428,9 +433,9 @@ entries.forEach(e => {
   faceLink.textContent = face;
   why.append("Set in ", faceLink, ` by ${by}.` + (e.note ? " " + e.note : ""));
 
-  a.append(who, p);
-  a.append(why);
+  a.append(who);
   if (links.childElementCount) a.append(links);
+  a.append(p, why);
   list.append(a);
 
   if (re) {
