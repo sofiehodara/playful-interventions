@@ -69,13 +69,13 @@
       padding: 1.5rem 0;
       border-top: 1px solid var(--rule);
     }
-    .face:last-child { border-bottom: 1px solid var(--rule); }
     .specimen { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; margin: 0 0 .35rem; }
     .face-name { margin: 0; font-weight: 700; }
-    .face-by { margin: .15rem 0 0; color: var(--quiet); font-size: .875rem; line-height: 1.45; }
+    .face-by { margin: .15rem 0 .6rem; color: var(--quiet); font-size: .875rem; line-height: 1.45; }
     .face p.note { margin: 0 0 .5rem; line-height: 1.5; }
     .face .meta { margin: 0; color: var(--quiet); font-size: .875rem; line-height: 1.5; }
-    .face .student { margin: 0 0 .35rem; font-weight: 500; }
+    .face .student { margin: .25rem 0 0; font-weight: 500; }
+    .face-links a, .face .note a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
     @media (max-width: 640px) {
       .wrap { width: calc(100% - 2.2rem); padding-top: 1.5rem; }
@@ -96,10 +96,6 @@
       <p>ARTG 3400 Topics in Interaction Design Inquiry: Playful Interventions is an upper level design course at Northeastern University (Boston, MA). Taught by Associate Teaching Professor <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a>, students studied play on and around campus, defined it in their own words and designed projects to bring play to campus.</p>
     </section>
 
-    <section aria-labelledby="ai-title">
-      <h2 id="ai-title">AI Disclosure</h2>
-      <p>AI coding tools (Claude Code, GitHub Copilot) were used to write this website’s code and to resize and compress its images and videos. AI also drafted some supporting text, such as image descriptions, which the instructor reviewed. During the course, students were allowed to use AI tools in their own process or final interventions. This usage was paired with discussions about the tell-tale signs of AI, what it “feels” when we design, and if humans can collaborate with machines.</p>
-    </section>
 
     <section aria-labelledby="terms-title">
       <h2 id="terms-title">Course Terms</h2>
@@ -117,6 +113,10 @@
       </dl>
     </section>
 
+    <section aria-labelledby="ai-title">
+      <h2 id="ai-title">AI Disclosure</h2>
+      <p>AI coding tools (Claude Code, GitHub Copilot) were used to write this website’s code and to resize and compress its images and videos. AI also drafted some supporting text, such as image descriptions, which the instructor reviewed. During the course, students were allowed to use AI tools in their own process or final interventions. This usage was paired with discussions about the tell-tale signs of AI, what it “feels” when we design, and if humans can collaborate with machines.</p>
+    </section>
     <section aria-labelledby="type-title">
       <h2 id="type-title">Typefaces</h2>
       <p>Each definition of play on the homepage is set in its own typeface. Definitions that use explo- (explore, exploring, exploration or exploratory) are set in serif typefaces; all others are set in sans serif. Each definition has a typographic animation on hover (or center scroll for mobile) that highlights the student’s unique take on play. Each typeface is open source and is served by Google Fonts. Animations won’t play on devices with reduced motion turned on.</p>
@@ -124,47 +124,47 @@
         <li class="face">
           <div>
             <p class="specimen" style="font-family: 'Science Gothic'; font-weight: 600; font-stretch: 130%;">play</p>
-            <p class="face-name">Science Gothic</p>
-            <p class="face-by">Thomas Phinney, Vassil Kateliev and Brandon Buerkle</p>
+            <p class="student">Lucas Balfanz</p>
           </div>
           <div>
-            <p class="student">Lucas Balfanz</p>
-            <p class="note">“Diversion” swerves wide, then settles into a slant.</p>
-            <p class="meta">Sans serif · on Google Fonts since 2025 · animates width, slant and contrast</p>
+            <p class="face-name">Science Gothic</p>
+            <p class="face-by">Thomas Phinney, 2019–2022</p>
+            <p class="note">Thomas Phinney is a type designer, pioneer in typographic business, and font forensics expert who has testified about fonts in court cases internationally. Google Fonts commissioned his studio, Font Detective, to make a new version of Bank Gothic, and he led the design with help from Vassil Kateliev and Brandon Buerkle. Bank Gothic, Morris Fuller Benton’s typeface from the early 1930s, was an authoritative, squared, all-caps geometric sans. Science Gothic adds a lowercase, true small caps, and four axes: extreme weight and width, plus contrast and slant.</p>
+            <p class="meta face-links">Sans serif · <a href="https://fonts.google.com/specimen/Science+Gothic/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://github.com/googlefonts/science-gothic" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: Kalnia;">play</p>
-            <p class="face-name">Kalnia</p>
-            <p class="face-by">Frida Medrano</p>
+            <p class="student">Derek Immerman</p>
           </div>
           <div>
-            <p class="student">Derek Immerman</p>
-            <p class="note">A heartbeat spikes through the letters of “exploration.”</p>
-            <p class="meta">Serif · on Google Fonts since 2023 · animates weight and width</p>
+            <p class="face-name">Kalnia</p>
+            <p class="face-by">Frida Medrano, 2014–2023</p>
+            <p class="note">Frida Medrano is a Mexican type and interaction designer based in San Francisco. Kalnia, her first typeface, began as a class assignment while she studied graphic design at Universidad de Monterrey. In 2018 she won the Society of Typographic Aficionados Catalyst Award. Kalnia is a high-contrast display serif inspired by the Victorian era. It pairs a rigid structure with exciting terminals. She later expanded it into Kalnia Glaze, a color version commissioned by Google Fonts.</p>
+            <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Kalnia/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.fridamedrano.com/kalniaglaze" target="_blank" rel="noopener">Frida Medrano</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: BioRhyme; font-weight: 500;">play</p>
-            <p class="face-name">BioRhyme</p>
-            <p class="face-by">Aoife Mooney</p>
+            <p class="student">Annika Kim</p>
           </div>
           <div>
-            <p class="student">Annika Kim</p>
-            <p class="note">Space opens around “engage” and “activities” as they thin to a hairline and grow tall.</p>
-            <p class="meta">Serif · on Google Fonts since 2016 · animates weight</p>
+            <p class="face-name">BioRhyme</p>
+            <p class="face-by">Aoife Mooney, 2016</p>
+            <p class="note">Aoife Mooney is an Irish textile artist, typographer and Associate Professor of Visual Communication Design at Kent State University. Before teaching, she designed type at Hoefler &amp; Frere-Jones in New York. BioRhyme, an upbeat and energetic slab serif, was her first original release in 2015. In 2024, it was turned into a variable font by <a href="https://emmamarichal.fr/" target="_blank" rel="noopener">Emma Marichal</a>. The family received recognition and awards including 2022 Awwwards 20 Best Google Webfonts, 2021 Pimp My Type Review, and 2016 STA100 Society of Typographic Arts.</p>
+            <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/BioRhyme/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.aoifemooney.org/biorhyme" target="_blank" rel="noopener">Aoife Mooney</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: Bitter;">play</p>
-            <p class="face-name">Bitter</p>
-            <p class="face-by">Sol Matas</p>
+            <p class="student">Lydia Lutake</p>
           </div>
           <div>
-            <p class="student">Lydia Lutake</p>
+            <p class="face-name">Bitter</p>
+            <p class="face-by">Sol Matas</p>
             <p class="note">“Rewarding” begins in thin DM Sans and grows into heavy slab serifs.</p>
             <p class="meta">Serif · on Google Fonts since 2011 · animates weight</p>
           </div>
@@ -172,47 +172,47 @@
         <li class="face">
           <div>
             <p class="specimen" style="font-family: Fraunces; font-weight: 700; font-variation-settings: 'SOFT' 100, 'WONK' 1;">play</p>
-            <p class="face-name">Fraunces</p>
-            <p class="face-by">Phaedra Charles and Flavia Zimbardi (Undercase Type)</p>
+            <p class="student">Michelle Nikolaev</p>
           </div>
           <div>
-            <p class="student">Michelle Nikolaev</p>
-            <p class="note">Her feeling words swell soft, bold and wonky, filled with emotion colors from her Play Time Database.</p>
-            <p class="meta">Serif · on Google Fonts since 2020 · animates softness, wonk and weight</p>
+            <p class="face-name">Fraunces</p>
+            <p class="face-by">Phaedra Charles and Flavia Zimbardi, 2018–2020</p>
+            <p class="note">In 2018, Google Fonts asked Phaedra Charles and Flavia Zimbardi for a display typeface that would show off variable fonts with a sense of humor. Charles is a type designer and lettering artist, and Zimbardi, originally from Rio de Janeiro, is a type designer and visual artist. Together they went on to found Undercase Type in 2020. Fraunces is a soft “Old Style” serif that draws on early 20th-century typefaces like Windsor, Souvenir and the Cooper series, with axes for softness, weight, wonk and optical size.</p>
+            <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Fraunces/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://undercase.xyz/fonts/fraunces" target="_blank" rel="noopener">Undercase Type</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: Petrona;">play</p>
-            <p class="face-name">Petrona</p>
-            <p class="face-by">Ringo R. Seeber (Glyph Co)</p>
+            <p class="student">Zixiu Zhong</p>
           </div>
           <div>
-            <p class="student">Zixiu Zhong</p>
-            <p class="note">“Challenge” and “satisfaction” strain from regular to black as the spacing tightens; “frustrating” jolts heavy and tilts side to side.</p>
-            <p class="meta">Serif · on Google Fonts since 2020 · animates weight</p>
+            <p class="face-name">Petrona</p>
+            <p class="face-by">Ringo R. Seeber, 2011–2020</p>
+            <p class="note">Ringo R. Seeber, founder of the design agency Glyph Co., is a designer and typographer based in Washington, D.C. and New York City. Petrona was first published in 2011, while Seeber was living in Buenos Aires, and won in the text category at Tipos Latinos 2012. Intended for editorial design, especially food writing, it is a playful, quirky workhorse with a generous x-height, open shapes and low contrast. Seeber expanded it into a variable family in 2020.</p>
+            <p class="meta face-links">Serif · <a href="https://fonts.google.com/specimen/Petrona/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://glyph.co/work/petrona" target="_blank" rel="noopener">Glyph Co.</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: 'Shantell Sans'; font-weight: 500;">play</p>
-            <p class="face-name">Shantell Sans</p>
-            <p class="face-by">Shantell Martin with Arrow Type and Anya Danilova</p>
+            <p class="student">Miles-Kabilito Magoola</p>
           </div>
           <div>
-            <p class="student">Miles-Kabilito Magoola</p>
-            <p class="note">The whole definition softens and loosens into handwriting.</p>
-            <p class="meta">Sans serif (handwritten) · on Google Fonts since 2023 · animates informality, bounce and weight</p>
+            <p class="face-name">Shantell Sans</p>
+            <p class="face-by">Shantell Martin and Stephen Nixon, 2020–2023</p>
+            <p class="note">British artist Shantell Martin learned she was dyslexic in her early twenties, after years of struggling with spelling in school. In 2020, while a visiting scholar at the MIT Media Lab and a fellow at Columbia University’s Brown Institute for Media Innovation, she asked type designer Stephen Nixon of Arrow Type to turn her handwriting into a typeface that could help people feel at ease with reading and writing. Inspired partly by Comic Sans, it is playful, legible and free to use. The typeface introduced axes for Bounce, which nudges letters up and down, and Informality, which moves letters between tidy and loose drawings, so text can take on the quirks of her hand.</p>
+            <p class="meta face-links">Sans serif (handwritten) · <a href="https://fonts.google.com/specimen/Shantell+Sans/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://m3.material.io/blog/shantell-martin-variable-font" target="_blank" rel="noopener">The Story of Shantell Sans</a> · <a href="https://shantellmartin.art/" target="_blank" rel="noopener">Shantell Martin</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: 'Sofia Sans'; font-weight: 700;">play</p>
-            <p class="face-name">Sofia Sans</p>
-            <p class="face-by">Ani Petrova and Botio Nikoltchev (Lettersoup)</p>
+            <p class="student">Thomas Malvar</p>
           </div>
           <div>
-            <p class="student">Thomas Malvar</p>
+            <p class="face-name">Sofia Sans</p>
+            <p class="face-by">Ani Petrova and Botio Nikoltchev (Lettersoup)</p>
             <p class="note">“Spark” and “accident” spark heavy and dim a few times, then settle; a gust lifts each letter of “swept” in turn.</p>
             <p class="meta">Sans serif · on Google Fonts since 2021 · animates weight, from 1 to 1000</p>
           </div>
@@ -220,25 +220,25 @@
         <li class="face">
           <div>
             <p class="specimen" style="font-family: 'Inclusive Sans'; letter-spacing: .12em;">play</p>
-            <p class="face-name">Inclusive Sans</p>
-            <p class="face-by">Olivia King</p>
+            <p class="student">Robiya Sahibnazarova</p>
           </div>
           <div>
-            <p class="student">Robiya Sahibnazarova</p>
-            <p class="note">The letters of “gaps” spread apart.</p>
-            <p class="meta">Sans serif · on Google Fonts since 2023 · animates letter spacing</p>
+            <p class="face-name">Inclusive Sans</p>
+            <p class="face-by">Olivia King, 2020–2025</p>
+            <p class="note">Olivia King is an Australian designer working across branding, digital products, and typography. She started Inclusive Sans during the COVID lockdown to reflect updated research about the importance of letter differentiation and spacing for accessibility and readability. Penguin later commissioned a custom version for its brand, and the typeface earned her a D&amp;AD Yellow Pencil for Type Design &amp; Lettering.</p>
+            <p class="meta face-links">Sans serif · <a href="https://fonts.google.com/specimen/Inclusive+Sans/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.oliviaking.com/inclusivesans/feature" target="_blank" rel="noopener">Olivia King</a></p>
           </div>
         </li>
         <li class="face">
           <div>
             <p class="specimen" style="font-family: 'Atkinson Hyperlegible Next'; font-weight: 300;">play</p>
-            <p class="face-name">Atkinson Hyperlegible Next</p>
-            <p class="face-by">Braille Institute with Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden</p>
+            <p class="student">Harini Mandalapu</p>
           </div>
           <div>
-            <p class="student">Harini Mandalapu</p>
-            <p class="note">The words around “environment” ripple outward.</p>
-            <p class="meta">Sans serif · on Google Fonts since 2025 · designed for readers with low vision · animates weight</p>
+            <p class="face-name">Atkinson Hyperlegible Next</p>
+            <p class="face-by">Applied Design Works for the Braille Institute, 2019–2025</p>
+            <p class="note">Brad Scott and Elliott Scott of Applied Design Works in New York created the original Atkinson Hyperlegible for the Braille Institute’s 2019 centennial, working with a low-vision specialist and a panel of people with low vision. The typeface is named for Robert Atkinson, the institute’s founder, and the Cooper Hewitt added it to its collection in 2024. The 2025 Next version adds more weights and support for more languages.</p>
+            <p class="meta face-links">Sans serif · <a href="https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next/about" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://www.brailleinstitute.org/about-us/news/braille-institute-launches-enhanced-atkinson-hyperlegible-font-to-make-reading-easier/" target="_blank" rel="noopener">Braille Institute</a></p>
           </div>
         </li>
       </ul>

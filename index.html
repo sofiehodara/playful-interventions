@@ -39,6 +39,7 @@
   @property --so { syntax: "<number>"; inherits: true; initial-value: 0; }
   @property --op { syntax: "<number>"; inherits: true; initial-value: 20; }
   @property --h  { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --wb { syntax: "<number>"; inherits: true; initial-value: 100; }
   @property --inf { syntax: "<number>"; inherits: true; initial-value: 0; }
   @property --bn  { syntax: "<number>"; inherits: true; initial-value: 0; }
 
@@ -135,22 +136,23 @@
   .sig-alone { transition: margin 900ms cubic-bezier(.65,0,.25,1), --wg 900ms ease, transform 900ms cubic-bezier(.65,0,.25,1); }
   .on .sig-alone { margin: 0 1.6em; --wg: 200; transform: scale(1.4); }
 
-  /* Lydia, Bitter (weight): thin DM Sans grows up into heavy slab serifs */
-  .sig-rewarding .l { display: inline-block; position: relative; color: transparent; --wg: 800; }
+  /* Lydia, Bitter (weight 100-900): thin DM Sans hands off to Bitter, which grows from hairline to heavy slab serifs */
+  .sig-rewarding .l { display: inline-block; position: relative; color: transparent; --wg: 900; --wb: 100; transition: --wb 1200ms cubic-bezier(.65,0,.25,1) calc(var(--j) * 90ms + 250ms); }
+  .on .sig-rewarding .l { --wb: 900; }
   .sig-rewarding .l::before, .sig-rewarding .l::after {
     content: attr(data-c); position: absolute; inset: 0; text-align: center; color: var(--ink);
     transition-duration: 900ms; transition-timing-function: cubic-bezier(.65,0,.25,1);
     transition-delay: calc(var(--j) * 90ms);
   }
   .sig-rewarding .l::before { font-family: var(--ui); font-variation-settings: "wght" 100; transition-property: opacity; }
-  .sig-rewarding .l::after { clip-path: inset(100% 0 0 0); transition-property: clip-path; }
+  .sig-rewarding .l::after { font-variation-settings: "wght" var(--wb); clip-path: inset(100% 0 0 0); transition-property: clip-path; }
   .on .sig-rewarding .l::before { opacity: 0; }
   .on .sig-rewarding .l::after { clip-path: inset(0 0 0 0); }
 
   /* Miles-Kabilito, Shantell Sans (informality, bounce, weight): softens (filter in JS) and loosens into handwriting */
   .fx-blur .w { transition: --inf 900ms ease, --wg 900ms ease; }
-  .fx-blur.on .w { --inf: 100; --wg: 320; animation: loosen 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -90ms); }
-  @keyframes loosen { 0%, 100% { --bn: -70; } 50% { --bn: 70; } }
+  .fx-blur.on .w { --inf: 100; --wg: 320; transition-delay: calc(var(--i, 0) * 35ms); animation: loosen 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -90ms); }
+  @keyframes loosen { 0%, 100% { --bn: -100; } 50% { --bn: 100; } }
 
   /* Thomas, Sofia Sans (weight 1-1000): letters spark heavy, dim to light, then settle after three sparks */
   @keyframes spark {
@@ -211,6 +213,9 @@
     100% { --wg: 200; opacity: .45; transform: none; }
   }
 
+  /* copying a definition gives the plain word once, not the split letters too */
+  .sig [aria-hidden="true"] { -webkit-user-select: none; user-select: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .w, .sig, .sig .l { animation: none !important; transition: none !important; }
   }
@@ -227,10 +232,10 @@
 <div class="wrap">
   <header>
     <h1>Playful Interventions</h1>
-    <p class="course">Northeastern University, Fall 2026<br>ARTG 3400 Topics in Interaction Design Inquiry<br>Instructor: <a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a></p>
+    <p class="course"><a href="https://sofie.space" target="_blank" rel="noopener">Sofie Hodara</a><br>Northeastern University, Fall 2026<br>ARTG 3400 Topics in Interaction Design Inquiry</p>
     <p class="intro">This course asked three questions: What is play? Do Northeastern students do it? And can we design interfaces that encourage it?</p>
     <p class="intro">To find out, students collected more than 40 observations of play on and beyond campus. After analyzing the observations, each student wrote their own definition of play, visualized the observations in a Play Time Database, and designed a final intervention to bring more play to campus.</p>
-    <p class="intro">See student definitions, data visualizations, and final projects below. See our <a href="info.html">info page</a> to learn more about course terms and our design process.</p>
+    <p class="intro">See student definitions, data visualizations, and final projects below. Learn more about course projects, course terms, AI usage, and the typefaces used in this site on our <a href="info.html">info page</a>.</p>
     <p class="links"><a href="https://docs.google.com/document/d/1C_s2YVcChuvmnbVyRf2NaD95oPb1_jB-Sc3mrsyxMSY/edit?tab=t.0#heading=h.e8789kncnlac" target="_blank" rel="noopener" aria-label="Course syllabus (opens in a new tab)">Course syllabus</a> <a href="info.html">Info</a></p>
   </header>
 
@@ -347,7 +352,7 @@ const softBlur = document.getElementById("softBlur");
 let softV = 0, softRaf = 0;
 function soften(p, on) {
   cancelAnimationFrame(softRaf);
-  const start = softV, end = on ? 1.5 : 0, t0 = performance.now(), D = 700;
+  const start = softV, end = on ? 1 : 0, t0 = performance.now(), D = 700;
   const step = now => {
     const k = Math.min(1, (now - t0) / D);
     const ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
