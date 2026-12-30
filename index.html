@@ -266,7 +266,7 @@ const STUDENTS = {
   "Zixiu Zhong":          ["squeeze",     /^challenge$|^satisfaction$/, "Petrona", '"Petrona", Georgia, serif', "Ringo R. Seeber (Glyph Co.)"],
   "Lucas Balfanz":        ["diversion",   /^diversion/,                 "Science Gothic", '"Science Gothic", "Helvetica Neue", Arial, sans-serif', "Thomas Phinney (Font Detective)"],
   "Miles-Kabilito Magoola": ["blur",        null,                         "Shantell Sans", '"Shantell Sans", "Comic Neue", "Helvetica Neue", Arial, sans-serif', "Shantell Martin and Stephen Nixon (Arrow Type)"],
-  "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Botio Nikoltchev (Lettersoup)"],
+  "Thomas Malvar":        ["spark",       /^(?:[‘']?spark[’']?|accident)$/, "Sofia Sans", '"Sofia Sans", "Helvetica Neue", Arial, sans-serif', "Botio Nikoltchev and Ani Petrova (Lettersoup)"],
   "Robiya Sahibnazarova": ["gaps",        /^gaps/,                      "Inclusive Sans", '"Inclusive Sans", "Helvetica Neue", Arial, sans-serif', "Olivia King"],
   "Harini Mandalapu":     ["environment", /^environment$/,              "Atkinson Hyperlegible Next", '"Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif', "Applied Design Works for the Braille Institute"]
 };
@@ -284,6 +284,16 @@ const DB = {
   "Zixiu Zhong": "https://zixiuzhong.com/tools-and-time/#intro"
 };
 // each student's final intervention: add links here as they come in
+const PROJECT = {
+  "derek.html": "TrashTalk",
+  "lucas.html": "Play Room (Pinned)",
+  "lydia.html": "Discover Northeastern Sound",
+  "mk.html": "KABIZINE",
+  "thomas.html": "Nutrition Showdown",
+  "zixiu.html": "Husky Wall",
+  "harini.html": "Campus Playground Scans",
+  "arb.html": "Arboretum Scavenger Hunt"
+};
 const FINAL = {
   "Derek Immerman": "derek.html",
   "Lucas Balfanz": "lucas.html",
@@ -403,17 +413,17 @@ entries.forEach(e => {
     link.href = url;
     link.textContent = label;
     const arrow = document.createElement("span");
-    arrow.className = "arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
-    link.append(arrow);
-    // only other sites open in a new tab; our own student pages stay in this one
+    // only other sites open in a new tab (↗); our own student pages stay in this one (→)
     const external = /^https?:\/\//.test(url);
+    arrow.className = "arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = external ? "↗" : "→";
+    link.append(arrow);
     if (external) { link.target = "_blank"; link.rel = "noopener"; }
     link.setAttribute("aria-label", `${e.name}’s ${aria || label}${external ? " (opens in a new tab)" : ""}`);
     return link;
   };
   if (DB[e.name]) links.append(makeLink("Play Time Database", DB[e.name]));
   const fin = FINAL[e.name];
-  if (typeof fin === "string") links.append(makeLink("Final Intervention", fin));
+  if (typeof fin === "string") links.append(makeLink(PROJECT[fin] || "Final Intervention", fin, "final intervention, " + (PROJECT[fin] || "")));
   else if (Array.isArray(fin)) {
     // several interventions: a label, then one link per piece
     const group = document.createElement("span");

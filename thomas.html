@@ -105,6 +105,14 @@
     .tag-options { display: inline; }
     .tag-options .selected { color: var(--ink); font-weight: 700; }
     .tag-options .other { color: var(--faint); font-weight: 400; }
+    .db { margin: 3.5rem 0 0; }
+    .db-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    @media (max-width: 640px) { .db-grid { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+    .db-card { display: block; color: inherit; text-decoration: none; }
+    .db-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+    .db-label { display: inline-block; margin-top: .6rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    .db-card:hover .db-label { text-decoration-thickness: 2px; }
+    .db-label .arrow { display: inline-block; margin-left: .3em; text-decoration: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .links p { margin: 0 0 .75rem; }
     .links p:last-child { margin-bottom: 0; }
@@ -188,6 +196,16 @@
       <h2 id="links-title">Links</h2>
       <p><a href="assets/thomas-process.pdf" target="_blank" rel="noopener">Process</a></p>
       <p><a href="https://pages.github.khoury.northeastern.edu/tmalvar/PlaytimeDatabase/" target="_blank" rel="noopener">Play Time Database</a></p>
+    </section>
+
+    <section class="db" aria-labelledby="db-title">
+      <h2 id="db-title">Play Time Database</h2>
+      <div class="db-grid">
+        <a class="db-card" href="https://pages.github.khoury.northeastern.edu/tmalvar/PlaytimeDatabase/" target="_blank" rel="noopener">
+          <img src="assets/databases/thomas.jpg" alt="Screenshot of Thomas’s Play Time Database: orange and blue circles plotted between purely curious and goal-oriented, early morning and late night" loading="lazy" width="1200" height="750">
+          <span class="db-label">Play Time Database<span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+        </a>
+      </div>
     </section>
     <nav class="pager" aria-label="More projects">
       <a class="prev" href="mk.html" rel="prev"><small>&larr; Previous</small><strong><span style="font-family: 'Shantell Sans', sans-serif; --xs: 1.016;">KABIZINE</span></strong></a>
